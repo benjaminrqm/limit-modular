@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 9.03 Build 0)  -->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 1000 1000" style="enable-background:new 0 0 1000 1000;" xml:space="preserve">
+<g id="Horizontal_oscuro">
+</g>
+<g id="Horizontal_claro">
+</g>
+<g id="Una_tinta_blanco">
+</g>
+<g id="Una_tinta_negro">
+</g>
+<g id="Vertical_oscuro">
+</g>
+<g id="Vertical_claro">
+</g>
+<g id="Isotipo_oscuro">
+</g>
+<g id="Isotipo_claro">
+	<rect id="Fondo_00000062154102324064295210000015554635734016921003_" style="fill:#FFFFFF;" width="1000" height="1000"/>
+	<g id="Isotipo_00000093892653773372638270000013022624075193097644_">
+		
+			<polygon id="Techo_00000168809995317568610240000013305580577198801320_" style="fill:#A6834A;stroke:#FFFFFF;stroke-width:14.56;stroke-linejoin:round;stroke-miterlimit:10;" points="
+			500,220 742.48,360 500,500 257.52,360 		"/>
+		
+			<polygon id="Cara_izquierda_00000091717331647214023170000017977821089683049615_" style="fill:#6E747D;stroke:#FFFFFF;stroke-width:14.56;stroke-linejoin:round;stroke-miterlimit:10;" points="
+			257.52,360 500,500 500,780 257.52,640 		"/>
+		
+			<polygon id="Cara_derecha_00000164493483214348178190000012767083396976118449_" style="fill:#3A3F47;stroke:#FFFFFF;stroke-width:14.56;stroke-linejoin:round;stroke-miterlimit:10;" points="
+			500,500 742.48,360 742.48,640 500,780 		"/>
+		
+			<line id="Corrugado_00000078751017243047662330000014802352442681568640_" style="fill:none;stroke:#FFFFFF;stroke-width:8.96;stroke-miterlimit:10;" x1="539.2" y1="516.568" x2="539.2" y2="718.168"/>
+		
+			<line id="Corrugado_00000084501064733696076490000014688248419048859269_" style="fill:none;stroke:#FFFFFF;stroke-width:8.96;stroke-miterlimit:10;" x1="572.8" y1="497.169" x2="572.8" y2="698.769"/>
+		
+			<line id="Corrugado_00000036971582822751540820000008462668160990851512_" style="fill:none;stroke:#FFFFFF;stroke-width:8.96;stroke-miterlimit:10;" x1="606.4" y1="477.77" x2="606.4" y2="679.37"/>
+		
+			<line id="Corrugado_00000099626882083904927780000016609460921453675185_" style="fill:none;stroke:#FFFFFF;stroke-width:8.96;stroke-miterlimit:10;" x1="640" y1="458.371" x2="640" y2="659.971"/>
+		
+			<line id="Corrugado_00000143595202155700071410000009507358915526824638_" style="fill:none;stroke:#FFFFFF;stroke-width:8.96;stroke-miterlimit:10;" x1="673.6" y1="438.972" x2="673.6" y2="640.572"/>
+		
+			<line id="Corrugado_00000097478453921695549130000009530059353854621882_" style="fill:none;stroke:#FFFFFF;stroke-width:8.96;stroke-miterlimit:10;" x1="707.2" y1="419.573" x2="707.2" y2="621.173"/>
+	</g>
+</g>
+<g id="Aplicaciones">
+</g>
+</svg>

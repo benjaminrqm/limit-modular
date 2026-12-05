@@ -10,7 +10,9 @@ css/styles.css    Estilos
 js/main.js        Animaciones, luz "liquid glass" y formulario de cotización
 img/              Fotografías de proyectos (.webp)
 img/brand/        Logo para web, favicon e imagen para compartir
-brand/logo/       Logo vectorial: .ai (Illustrator), .svg, .png, .jsx (script generador)
+brand/logo/       Logo v1: .ai (Illustrator), .svg, .png, .jsx (script generador)
+brand/logo/propuestas/       4 conceptos nuevos (láminas de presentación)
+brand/logo/propuestas/kits/  Kit completo por concepto: .ai con 8 versiones + aplicaciones, SVG y PNG
 ```
 
 ## Ver el sitio en local

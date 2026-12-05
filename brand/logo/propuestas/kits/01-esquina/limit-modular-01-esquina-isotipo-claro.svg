@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 9.03 Build 0)  -->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 1000 1000" style="enable-background:new 0 0 1000 1000;" xml:space="preserve">
+<g id="Horizontal_oscuro">
+</g>
+<g id="Horizontal_claro">
+</g>
+<g id="Una_tinta_blanco">
+</g>
+<g id="Una_tinta_negro">
+</g>
+<g id="Vertical_oscuro">
+</g>
+<g id="Vertical_claro">
+</g>
+<g id="Isotipo_oscuro">
+</g>
+<g id="Isotipo_claro">
+	<rect id="Fondo_00000078734365279725186580000000600356120066249896_" style="fill:#FFFFFF;" width="1000" height="1000"/>
+	<g id="Isotipo_00000065777940194688164400000017509567025246829742_">
+		<polygon id="Esquina_sup_izq_00000022532102983126595980000008884458827777884339_" style="fill:#6E747D;" points="220,220 
+			444,220 444,292.8 292.8,292.8 292.8,444 220,444 		"/>
+		<polygon id="Esquina_sup_der_00000070118307934153758240000011260542335269470896_" style="fill:#6E747D;" points="780,220 
+			556,220 556,292.8 707.2,292.8 707.2,444 780,444 		"/>
+		<polygon id="Esquina_inf_izq_00000021077387658781883110000004887238356410824320_" style="fill:#6E747D;" points="220,780 
+			220,556 292.8,556 292.8,707.2 444,707.2 444,780 		"/>
+		<polygon id="Esquina_inf_der_00000159457167379177439890000007615136417091103415_" style="fill:#6E747D;" points="780,780 
+			780,556 707.2,556 707.2,707.2 556,707.2 556,780 		"/>
+		
+			<rect id="Modulo_00000052803567441085309980000009767047914776287893_" x="427.2" y="427.2" style="fill:#A6834A;" width="145.6" height="145.6"/>
+	</g>
+</g>
+<g id="Aplicaciones">
+</g>
+</svg>
