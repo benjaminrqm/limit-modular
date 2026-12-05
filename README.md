@@ -15,6 +15,10 @@ brand/logo/propuestas/       4 conceptos nuevos (láminas de presentación)
 brand/logo/propuestas/kits/  Kit completo por concepto: .ai con 8 versiones + aplicaciones, SVG y PNG
 ```
 
+## Sitio publicado
+
+https://benjaminrqm.github.io/limit-modular/ (GitHub Pages, se actualiza solo con cada push a `main`).
+
 ## Ver el sitio en local
 
 Abrir `index.html` en el navegador, o:
