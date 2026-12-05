@@ -5,8 +5,11 @@ Propuesta de sitio web y activos de marca de **Limit Modular SpA** — construcc
 ## Estructura
 
 ```
-index.html        Sitio (landing de una página)
+index.html        Sitio (landing de una página): estructura y contenido
+css/styles.css    Estilos
+js/main.js        Animaciones, luz "liquid glass" y formulario de cotización
 img/              Fotografías de proyectos (.webp)
+img/brand/        Logo para web, favicon e imagen para compartir
 brand/logo/       Logo vectorial: .ai (Illustrator), .svg, .png, .jsx (script generador)
 ```
 
@@ -17,6 +20,10 @@ Abrir `index.html` en el navegador, o:
 ```bash
 python3 -m http.server 8000
 ```
+
+## Formulario de cotización
+
+No necesita servidor: al enviar, arma la solicitud y abre el correo (limitmodular@gmail.com) o WhatsApp (+56 9 3216 4951) del visitante con el mensaje listo. Para recibir las solicitudes directo en una bandeja, se puede conectar Formspree o Netlify Forms en `js/main.js`.
 
 ## Cómo trabajar en equipo
 
