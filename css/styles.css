@@ -210,8 +210,10 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
 @media (prefers-reduced-motion:reduce){.rv,.hero-img img{transition:none;opacity:1;transform:none}}
 
 /* ---------- Logo en la barra ---------- */
-.gnav .logo{display:inline-flex;align-items:center;gap:8px}
-.gnav .logo img{height:22px;width:auto}
+.gnav .logo{display:inline-flex;align-items:center;gap:9px;font-family:"Montserrat",var(--font);font-size:13px;letter-spacing:.12em;color:#fff}
+.gnav .logo img{height:20px;width:auto}
+.gnav .logo b{font-weight:700;color:#fff}
+.gnav .logo span{font-weight:500;color:#A7ADB5}
 
 /* ---------- Envío del formulario ---------- */
 .form .send{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}

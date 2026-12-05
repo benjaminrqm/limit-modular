@@ -37,8 +37,9 @@ No necesita servidor: al enviar, arma la solicitud y abre el correo (limitmodula
 
 | Color | HEX |
 |---|---|
-| Grafito (fondo) | `#14161C` |
-| Acero | `#9EA3AB` |
-| Oro | `#C9A15B` |
+| Grafito (fondo) | `#111318` |
+| Acero | `#A7ADB5` |
+| Oro | `#B8975A` |
+| Papel | `#F4F2EE` |
 
-Tipografía logotipo: sans geométrica (Montserrat / Gotham).
+**Logo oficial: concepto 03 "Su espacio"** — `brand/logo/propuestas/kits/03-su-espacio/` (versiones .ai, SVG, PNG) y animación en `brand/logo/animacion/`. Tipografía del logotipo: Montserrat Bold + Medium. En el sitio: `img/brand/` (isotipo, logo horizontal, favicon, imagen para compartir).
