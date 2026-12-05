@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 9.03 Build 0)  -->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 1000 1000" style="enable-background:new 0 0 1000 1000;" xml:space="preserve">
+<g id="Principal_fondo_oscuro">
+</g>
+<g id="Principal_fondo_claro">
+</g>
+<g id="Isotipo_00000072252801406824316720000009579499561714823300_">
+	<rect id="Fondo_00000036227706218061440880000006313249573881271174_" style="fill:#14161C;" width="1000" height="1000"/>
+	<g id="Isotipo_00000071538784815708483920000010827430388901031583_">
+		<polygon id="Techo_acero_00000096044113064625954880000015084174824634280848_" style="fill:#9EA3AB;" points="200,410 482,260 
+			482,300 200,450 		"/>
+		<polygon id="Techo_oro_00000120551570184516136290000017071946591373502592_" style="fill:#C9A15B;" points="490,260 800,424.894 
+			800,464.894 490,300 		"/>
+		<polygon id="L_muro_y_piso_00000127736252259549676210000010041452668925534640_" style="fill:#9EA3AB;" points="200,458 
+			240,436.723 240,700 370,700 370,740 200,740 		"/>
+		<polygon id="M_00000026851992444507990030000017784226574024693948_" style="fill:#C9A15B;" points="390,740 390,460 446,460 
+			510,596 574,460 630,460 630,740 580,740 580,562 530,670 490,670 440,562 440,740 		"/>
+		<path id="Modulo_marco_00000147199976485305023000000009119293949840504763_" style="fill:#5C626C;" d="M646,740h154V492H646V740z
+			 M660,506h126v220H660V506z"/>
+		
+			<rect id="Puerta_junta_00000022529436906572125400000006079411466357895816_" x="723" y="506" style="fill:#5C626C;" width="8" height="220"/>
+		
+			<rect id="Puerta_panel_00000076597536697575474490000010183616631009873598_" x="751" y="506" style="fill:#5C626C;" width="6" height="220"/>
+	</g>
+</g>
+<g id="Horizontal">
+</g>
+</svg>
