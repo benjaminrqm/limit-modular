@@ -20,16 +20,10 @@ img{display:block;max-width:100%}
 .gnav .logo b{font-weight:700}
 
 /* ---------- Local (product) nav ---------- */
-.lnav{position:sticky;top:calc(44px + env(safe-area-inset-top,0px));z-index:40;height:52px;background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
-.lnav .in{max-width:1000px;margin:0 auto;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
-.lnav h2{font-size:21px;font-weight:600;letter-spacing:.01em}
-.lnav nav{display:flex;align-items:center;gap:24px}
-.lnav nav a{color:var(--ink);font-size:12px}
 .pill{display:inline-block;background:var(--cta);color:#fff!important;border-radius:980px;padding:4px 12px;font-size:12px;font-weight:400}
 .pill:hover{background:var(--cta-h);text-decoration:none}
 
 /* ---------- Ribbon ---------- */
-.ribbon{background:var(--soft);text-align:center;font-size:14px;padding:14px 22px;color:var(--ink)}
 
 /* ---------- Hero ---------- */
 .hero{background:#000;color:#f5f5f7;text-align:center;padding:80px 22px 0;overflow:hidden}
@@ -201,7 +195,6 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
   .tiles{grid-template-columns:1fr}
   .hl,.cfg,.cgrid,.split{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr;gap:24px}
-  .lnav nav a:not(.pill){display:none}
   .gnav .hide-m{display:none}
   .fgrid{grid-template-columns:1fr}
   section.block{padding:80px 22px}
@@ -222,3 +215,15 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
 #formMsg.ok{color:#0071e3;font-weight:600}
 #formMsg.bad{color:#d70015;font-weight:600}
 @media (max-width:834px){.form .send{grid-template-columns:1fr}}
+
+/* Barra superior única: logo | Soluciones modulares · menú · Contacto + Cotizar */
+.gnav{height:52px}
+.gnav ul{max-width:1200px;gap:18px}
+.gnav .logo .sep{display:block;width:1px;height:18px;background:rgba(167,173,181,.55);margin:0 4px 0 6px}
+.gnav .logo em{font-style:normal;font-family:var(--font);font-weight:500;font-size:13px;letter-spacing:0;color:rgba(255,255,255,.82);white-space:nowrap}
+.gnav .end{display:flex;align-items:center;gap:16px}
+.gnav .pill{background:#B8975A;color:#111318!important;font-weight:600;padding:6px 14px;border-radius:980px}
+.gnav .pill:hover{background:#c9a86a}
+@media (max-width:1100px){.gnav .hide-m{display:none}}
+@media (max-width:420px){.gnav .logo em,.gnav .logo .sep{display:none}}
+.gnav li{display:flex;align-items:center}

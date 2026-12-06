@@ -109,12 +109,12 @@ function makeGrua(sec) {
   const hook = $('.hook', load), slings = $('.slings', load), beam = $('.beam', load);
   const word = $('.word', sec), sub = $('.word-sub', sec), slot = $('.slot', word);
   const why = $('.g-why', sec), about = $('.g-about', sec);
-  const JY = 140; // altura del brazo de la grúa
+  const JY = 104; // altura del brazo de la grúa
   let G = null;
   function layout() {
     const w = pin.clientWidth, h = pin.clientHeight;
     const f = parseFloat(getComputedStyle(word).fontSize);
-    const top = clamp(h * .22, 185, 260);
+    const top = clamp(h * .2, 160, 240);
     word.style.top = top + 'px'; sub.style.top = (top + f * .98) + 'px';
     const sr = slot.getBoundingClientRect(), pr = pin.getBoundingClientRect();
     const cx = sr.left - pr.left + sr.width / 2;
@@ -170,7 +170,7 @@ async function init() {
   try {
     await Promise.race([document.fonts.load('700 80px Montserrat'), new Promise(r => setTimeout(r, 1500))]);
     await document.fonts.load('500 40px Montserrat').catch(() => {});
-    [THREEmod, S] = await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'), import('./scenes.js?v=2')]);
+    [THREEmod, S] = await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'), import('./scenes.js?v=3')]);
     renderer = new THREEmod.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     if (!renderer.getContext()) throw new Error('sin WebGL');
   } catch (e) { console.warn('Historia en modo estático:', e); return staticMode(canvases); }

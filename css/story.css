@@ -15,7 +15,7 @@
 
 /* ---------- 1 · Ruta ---------- */
 #story .sc-ruta .stage{bottom:auto;height:56%}
-#story .sc-ruta .ruta-head{position:absolute;left:0;right:0;top:140px;padding:0 max(22px,calc(50vw - 560px));z-index:2;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+#story .sc-ruta .ruta-head{position:absolute;left:0;right:0;top:108px;padding:0 max(22px,calc(50vw - 560px));z-index:2;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.5)}
 #story .sc-ruta .ruta-head h2{margin-top:6px;max-width:560px}
 #story .sc-ruta .road{position:absolute;left:0;right:0;top:56%;bottom:0;z-index:1;background:
   linear-gradient(180deg,rgba(0,0,0,.55),transparent 22%),
@@ -60,7 +60,7 @@
 /* ---------- 3 · Portal ---------- */
 #story .sc-portal .fade{position:absolute;inset:0;background:#000;opacity:0;z-index:1;pointer-events:none}
 #story .sc-portal .ov{position:absolute;z-index:2;left:max(22px,calc(50vw - 540px));right:max(22px,calc(50vw - 540px))}
-#story .sc-portal .ov-a{top:150px;max-width:640px;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+#story .sc-portal .ov-a{top:118px;max-width:640px;text-shadow:0 2px 24px rgba(0,0,0,.6)}
 #story .sc-portal .ov-b{bottom:40px}
 #story .sc-portal .head{margin-top:8px}
 #story .sc-portal .grad{background:linear-gradient(90deg,#d9bd84,#B8975A 60%,#8c6c38);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -79,9 +79,9 @@
 
 /* ---------- 4 · Obra ---------- */
 #story .sc-obra .ob-build,#story .sc-obra .ob-sel{position:absolute;inset:0;z-index:2;pointer-events:none}
-#story .sc-obra .ob-head{position:absolute;left:max(22px,calc(50vw - 600px));top:140px;max-width:520px;text-shadow:0 2px 20px rgba(0,0,0,.55)}
+#story .sc-obra .ob-head{position:absolute;left:max(22px,calc(50vw - 600px));top:108px;max-width:520px;text-shadow:0 2px 20px rgba(0,0,0,.55)}
 #story .sc-obra .ob-head h2{margin-top:6px;font-size:clamp(30px,3.6vw,48px)}
-#story .sc-obra .dia{position:absolute;right:max(22px,calc(50vw - 600px));top:140px;text-align:right;font-family:"Montserrat",var(--font)}
+#story .sc-obra .dia{position:absolute;right:max(22px,calc(50vw - 600px));top:108px;text-align:right;font-family:"Montserrat",var(--font)}
 #story .sc-obra .dia span{display:block;font-size:13px;letter-spacing:.3em;color:var(--st);text-transform:uppercase}
 #story .sc-obra .dia b{display:block;font-size:clamp(64px,8vw,112px);line-height:.95;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 #story .sc-obra .dia em{display:block;font-style:normal;font-size:15px;color:var(--g);font-weight:600;margin-top:6px;font-family:var(--font)}
@@ -101,7 +101,7 @@
 #story .sc-obra .h-touch{display:none}
 @media (hover:none){.sc-obra .h-mouse{display:none}#story .sc-obra .h-touch{display:inline}}
 #story .sc-obra .lvl-list{display:none}
-#story .sc-obra .lvl-panel{position:absolute;right:max(22px,calc(50vw - 600px));top:140px;width:min(380px,calc(100vw - 44px));background:#f5f4f1;color:#1d1d1f;border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.5);pointer-events:auto}
+#story .sc-obra .lvl-panel{position:absolute;right:max(22px,calc(50vw - 600px));top:108px;width:min(380px,calc(100vw - 44px));background:#f5f4f1;color:#1d1d1f;border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.5);pointer-events:auto}
 #story .sc-obra .lvl-panel .x{position:absolute;right:14px;top:10px;border:0;background:none;font-size:26px;line-height:1;color:#6e6e73;cursor:pointer;padding:4px 8px}
 #story .sc-obra .lp-n{font-family:"Montserrat",var(--font);font-size:13px;font-weight:700;letter-spacing:.2em;color:#8a6a33;text-transform:uppercase}
 #story .sc-obra .lvl-panel h3{font-size:26px;font-weight:600;margin-top:4px}
@@ -164,3 +164,5 @@
 #story .lead{font-weight:400}
 #story .sc-portal .ov-a::before{content:"";position:absolute;left:-40vw;right:-30%;top:-160px;bottom:-160px;background:radial-gradient(closest-side,rgba(8,9,12,.7),transparent);z-index:-1}
 #story .sc-obra .ob-build::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,12,.55),transparent 32%,transparent 62%,rgba(8,9,12,.85));pointer-events:none}
+#story .sc-portal .cfg svg.ico{width:38px;height:38px;color:inherit}
+@media (max-width:834px){#story .sc-portal .cfg svg.ico{width:28px;height:28px}}
