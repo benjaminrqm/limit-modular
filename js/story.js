@@ -117,7 +117,9 @@ function makeGrua(sec) {
     const f = parseFloat(getComputedStyle(word).fontSize);
     const top = clamp(h * .2, 160, 240);
     word.style.top = top + 'px'; sub.style.top = (top + f * .98) + 'px';
+    const keep = word.style.transform; word.style.transform = 'none';             // medir sin la escala aplicada
     const sr = slot.getBoundingClientRect(), pr = pin.getBoundingClientRect();
+    word.style.transform = keep;
     const cx = sr.left - pr.left + sr.width / 2;
     const bw = f * .2, bh = f * .70, by = top + f * .158;      // viga = altura de mayúscula de Montserrat
     const hw = Math.max(34, f * .22), hh = hw * 1.25, sh = Math.max(40, f * .32);
@@ -125,7 +127,7 @@ function makeGrua(sec) {
     Object.assign(slings.style, { width: bw + 'px', height: sh + 'px', left: -bw / 2 + 'px', top: hh * .78 + 'px' });
     Object.assign(beam.style, { width: bw + 'px', height: bh + 'px', left: -bw / 2 + 'px', top: hh * .78 + sh + 'px' });
     const drop = hh * .78 + sh;                               // del punto de giro (arriba del gancho) a la viga
-    G = { w, h, cx, land: by - drop, start: JY + 26, drop };
+    G = { w, h, f, cx, land: by - drop, start: JY + 26, drop };
     // brazo de celosía, torre y carro
     const tx = Math.max(60, w * .08), y0 = JY - 16, y1 = JY + 10;
     let d = `M0 ${y0}H${w}M0 ${y1}H${w}`;
@@ -156,7 +158,21 @@ function makeGrua(sec) {
       const ws = seg(p, .44, .52);
       word.style.opacity = .25 + .75 * ws; sub.style.opacity = ws; sub.style.transform = `translateY(${(1 - ws) * 14}px)`;
       const a = seg(p, .5, .62) * (1 - seg(p, .74, .8)), b = seg(p, .8, .9);
-      if (G.h < 800 || G.w < 834) { const k2 = 1 - Math.max(a, b) * .88; word.style.opacity = (.25 + .75 * ws) * k2; sub.style.opacity = ws * k2; }
+      // si el bloque de abajo choca con el logo, el logo (con su viga) sube y se achica: nunca se tapan
+      const show = Math.max(a, b), box = a >= b ? why : about, cTop = G.h - 46 - box.offsetHeight;
+      const wTop = parseFloat(word.style.top), wH = G.f * .98 + sub.offsetHeight, minTop = JY + 34;
+      let lift = 0, sc = 1;
+      if (wTop + wH + 18 > cTop) {
+        lift = Math.min(wTop - minTop, wTop + wH + 18 - cTop);
+        sc = clamp((cTop - 18 - (wTop - lift)) / wH, .45, 1);
+      }
+      lift *= show; sc = 1 - (1 - sc) * show;
+      word.style.transformOrigin = '50% 0'; word.style.transform = `translateY(${-lift}px) scale(${sc})`;
+      sub.style.transform = `translateY(${(1 - ws) * 14 - lift - (1 - sc) * G.f * .98}px) scale(${sc})`;
+      load.style.transformOrigin = '0 0';
+      load.style.transform = `translate(${(G.cx - G.w / 2) * (sc - 1)}px,${(py - wTop) * (sc - 1) - lift}px) scale(${sc}) rotate(${sway}rad)`;
+      cable.style.height = Math.max(0, py - up - lift - parseFloat(cable.style.top)) + 'px';
+      cable.style.transform = `translateX(${(G.cx - G.w / 2) * (sc - 1)}px)`;
       why.style.opacity = a; why.classList.toggle('in', a > .5); why.style.transform = `translateY(${(1 - seg(p, .5, .62)) * 30}px)`; why.style.visibility = a > .01 ? 'visible' : 'hidden';
       about.style.opacity = b; about.style.transform = `translateY(${(1 - b) * 30}px)`; about.style.visibility = b > .01 ? 'visible' : 'hidden';
     }
@@ -172,7 +188,7 @@ async function init() {
   try {
     await Promise.race([document.fonts.load('700 80px Montserrat'), new Promise(r => setTimeout(r, 1500))]);
     await document.fonts.load('500 40px Montserrat').catch(() => {});
-    [THREEmod, S] = await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'), import('./scenes.js?v=6')]);
+    [THREEmod, S] = await Promise.all([import('three'), import('./scenes.js?v=7')]);
     renderer = new THREEmod.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     if (!renderer.getContext()) throw new Error('sin WebGL');
   } catch (e) { console.warn('Historia en modo estático:', e); return staticMode(canvases); }

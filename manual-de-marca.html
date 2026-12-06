@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual de marca · Limit Modular</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--gr:#111318;--st:#A7ADB5;--g:#B8975A;--pa:#F4F2EE;--az:#10213D;--ink:#1d1d1f;--mu:#6e6e73}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--pa);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:rgba(16,33,61,.96);color:#fff;display:flex;align-items:center;gap:16px;padding:0 max(22px,calc(50vw - 560px));height:52px;font-size:13px}
+.bar img{width:22px} .bar b{font-family:Montserrat;letter-spacing:.08em} .bar nav{margin-left:auto;display:flex;gap:18px;overflow:auto} .bar nav a{text-decoration:none;opacity:.8;white-space:nowrap}
+.cover{background:var(--gr);color:#fff;padding:120px max(22px,calc(50vw - 560px)) 90px;position:relative;overflow:hidden}
+.cover img{width:min(560px,90%);display:block}
+.cover h1{font-family:Montserrat;font-weight:500;letter-spacing:.42em;color:var(--st);font-size:clamp(14px,2vw,20px);margin-top:46px}
+.cover p{color:#9a9ca1;max-width:520px;margin-top:10px}
+.cover .big{position:absolute;right:-60px;bottom:-60px;width:420px;opacity:.07}
+section{padding:90px max(22px,calc(50vw - 560px));border-bottom:1px solid #e2dfd8}
+section.dark{background:var(--gr);color:#fff;border:0}
+.n{font-family:Montserrat;font-weight:700;color:var(--g);font-size:14px;letter-spacing:.2em}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.08;margin:8px 0 14px;letter-spacing:-.01em}
+.lead{color:var(--mu);max-width:640px;font-size:17px} .dark .lead{color:#9a9ca1}
+.grid{display:grid;gap:16px;margin-top:36px} .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.tile{border-radius:18px;padding:34px;display:flex;align-items:center;justify-content:center;min-height:220px;position:relative}
+.tile img{max-width:80%;max-height:150px} .tile small{position:absolute;left:16px;bottom:12px;font-size:12px;opacity:.6}
+.t-d{background:var(--gr);color:#fff} .t-l{background:#fff} .t-g{background:var(--g)} .t-a{background:var(--az);color:#fff}
+.build{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:48px;align-items:center;margin-top:36px}
+.build ol{list-style:none;counter-reset:c} .build li{counter-increment:c;padding:14px 0;border-top:1px solid #e2dfd8} .build li::before{content:"0" counter(c);font-family:Montserrat;font-weight:700;color:var(--g);margin-right:12px}
+.sw{border-radius:18px;overflow:hidden;background:#fff} .sw div{height:150px} .sw p{padding:14px 16px;font-size:13px;color:var(--mu)} .sw b{display:block;color:var(--ink);font-size:15px}
+.type{background:#fff;border-radius:18px;padding:34px} .type .a{font-size:84px;line-height:1} .type p{color:var(--mu);font-size:14px;margin-top:12px}
+.ico{border-radius:16px;overflow:hidden;background:#fff} .ico .d,.ico .l{display:flex;align-items:center;justify-content:center;height:110px} .ico .d{background:var(--gr);color:var(--st)} .ico .l{color:#5d636c}
+.ico svg{width:56px;height:56px;fill:currentColor} .ico figcaption{padding:10px 14px;font-size:13px;font-weight:600} .ico code{display:block;font-weight:400;color:var(--mu);font-size:11px}
+.w{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:22px} .w svg{width:100%;display:block} .w figcaption{font-size:13px;color:#9a9ca1;margin-top:14px}
+.iso-x .s{fill:#A7ADB5}.iso-x .g{fill:#B8975A}.iso-x .ghost{opacity:.16}.iso-x .out{stroke:#A7ADB5;stroke-width:6}.iso-x .dim{stroke:#B8975A;stroke-width:2;fill:none}.iso-x .trail{stroke:#B8975A;stroke-width:4}.iso-x .go{transform:translateX(286px)}.iso-x{overflow:visible}
+.el{background:#fff;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px;align-items:flex-start} .el h4{font-size:13px;color:var(--mu);font-weight:500}
+.pill{background:var(--g);color:var(--gr);font-weight:600;font-size:14px;border-radius:980px;padding:8px 18px;text-decoration:none}
+.btnb{background:var(--gr);color:#fff;border-radius:980px;padding:11px 22px;font-size:15px;text-decoration:none}
+.eyb{font-weight:600;color:var(--g);font-size:15px}
+.navd{width:100%;background:var(--az);color:#fff;border-radius:10px;display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:12px} .navd img{width:18px} .navd i{width:1px;height:14px;background:rgba(255,255,255,.4)} .navd .pill{margin-left:auto;font-size:11px;padding:4px 10px}
+.beam{display:flex;align-items:flex-end;gap:4px;font-family:Montserrat;font-weight:700;font-size:64px;line-height:.75;color:var(--gr)} .beam svg{height:48px;width:24px}
+.ph{border-radius:16px;overflow:hidden;position:relative} .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block} .ph span{position:absolute;left:10px;top:10px;font-size:12px;font-weight:600;background:#fff;border-radius:99px;padding:3px 10px} .ph.no img{filter:saturate(1.6) contrast(1.3) hue-rotate(-15deg)} .ph.no span{background:#c0392b;color:#fff}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;font-size:14px} .rule div{background:#fff;border-radius:14px;padding:18px} .rule b{display:block;margin-bottom:6px}
+.app img{width:100%;border-radius:18px;margin-top:36px;display:block}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px} .dl a{font-size:13px;border:1px solid #cfcac0;border-radius:99px;padding:6px 14px;text-decoration:none}
+footer{padding:40px max(22px,calc(50vw - 560px));font-size:12px;color:var(--mu)}
+@media (max-width:834px){.g3,.g4{grid-template-columns:repeat(2,1fr)}.g2,.build,.rule{grid-template-columns:1fr}.bar nav{display:none}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-oficina" viewBox="0 0 48 48"><title>Oficina modular</title><path fill-rule="evenodd" d="M4 8h40v26h-40z M7 11v20h34v-20z"/><rect x="10" y="14" width="28" height="6"/><rect x="10" y="23" width="6" height="8"/><rect class="g" x="4" y="38" width="40" height="6" fill="#B8975A"/></symbol><symbol id="i-bodega" viewBox="0 0 48 48"><title>Bodega</title><path fill-rule="evenodd" d="M8 6h32v28h-32z M11 9v22h26v-22z"/><rect x="14" y="12" width="3" height="19"/><rect x="31" y="12" width="3" height="19"/><rect x="23" y="9" width="2" height="25"/><rect class="g" x="4" y="38" width="40" height="6" fill="#B8975A"/></symbol><symbol id="i-contenedor" viewBox="0 0 48 48"><title>Contenedor marítimo</title><path fill-rule="evenodd" d="M4 10h40v24h-40z M7 13v18h34v-18z"/><rect x="11" y="15" width="2" height="14"/><rect x="17" y="15" width="2" height="14"/><rect x="23" y="15" width="2" height="14"/><rect x="29" y="15" width="2" height="14"/><rect x="35" y="15" width="2" height="14"/><rect class="g" x="4" y="38" width="40" height="6" fill="#B8975A"/></symbol><symbol id="i-vivienda" viewBox="0 0 48 48"><title>Vivienda</title><rect x="4" y="6" width="10" height="28"/><path fill-rule="evenodd" d="M17 6h27v28h-27z M20 9v22h21v-22z"/><rect class="g" x="24" y="13" width="13" height="9" fill="#B8975A"/><rect class="g" x="4" y="38" width="40" height="6" fill="#B8975A"/></symbol><symbol id="i-banos" viewBox="0 0 48 48"><title>Baños y camarines</title><path fill-rule="evenodd" d="M6 6h36v28h-36z M9 9v22h30v-22z"/><rect x="12" y="12" width="6" height="16"/><rect x="21" y="12" width="6" height="16"/><rect x="30" y="12" width="6" height="16"/><rect class="g" x="4" y="38" width="40" height="6" fill="#B8975A"/></symbol><symbol id="i-despacho" viewBox="0 0 48 48"><title>Despacho</title><path fill-rule="evenodd" d="M2 8h30v20h-30z M5 11v14h24v-14z"/><rect x="34" y="14" width="12" height="14"/><rect class="g" x="2" y="30" width="44" height="4" fill="#B8975A"/><rect x="6" y="36" width="7" height="7"/><rect x="20" y="36" width="7" height="7"/><rect x="37" y="36" width="7" height="7"/></symbol><symbol id="i-montaje" viewBox="0 0 48 48"><title>Montaje con grúa</title><rect x="6" y="2" width="5" height="44"/><rect x="6" y="2" width="38" height="4"/><rect x="33" y="6" width="2" height="9"/><rect class="g" x="25" y="16" width="18" height="12" fill="#B8975A"/><rect x="2" y="44" width="14" height="2"/></symbol><symbol id="i-medida" viewBox="0 0 48 48"><title>A su medida</title><path fill-rule="evenodd" d="M4 6h40v24h-40z M7 9v18h34v-18z"/><rect class="g" x="4" y="37" width="40" height="2" fill="#B8975A"/><rect class="g" x="4" y="33" width="2" height="10" fill="#B8975A"/><rect class="g" x="42" y="33" width="2" height="10" fill="#B8975A"/></symbol><symbol id="i-plazo" viewBox="0 0 48 48"><title>20 días</title><path fill-rule="evenodd" d="M4 6h40v36h-40z M7 9v30h34v-30z"/><rect x="4" y="6" width="40" height="8"/><rect x="11" y="19" width="7" height="7"/><rect x="21" y="19" width="7" height="7"/><rect x="31" y="19" width="7" height="7"/><rect x="31" y="30" width="7" height="7"/><rect class="g" x="11" y="30" width="17" height="7" fill="#B8975A"/></symbol><symbol id="i-ubicacion" viewBox="0 0 48 48"><title>Su terreno</title><path fill-rule="evenodd" d="M10 2h28v28h-28z M13 5v22h22v-22z"/><rect class="g" x="18" y="10" width="12" height="12" fill="#B8975A"/><rect x="22" y="30" width="4" height="10"/><rect class="g" x="10" y="40" width="28" height="4" fill="#B8975A"/></symbol><symbol id="i-cotizar" viewBox="0 0 48 48"><title>Cotización</title><path fill-rule="evenodd" d="M10 2h28v42h-28z M13 5v36h22v-36z"/><rect x="16" y="10" width="16" height="3"/><rect x="16" y="16" width="16" height="3"/><rect x="16" y="22" width="10" height="3"/><rect class="g" x="16" y="31" width="16" height="7" fill="#B8975A"/></symbol><symbol id="i-contacto" viewBox="0 0 48 48"><title>Conversemos</title><path fill-rule="evenodd" d="M4 6h40v26h-40z M7 9v20h34v-20z"/><rect class="g" x="10" y="32" width="8" height="8" fill="#B8975A"/><rect class="g" x="13" y="17" width="4" height="4" fill="#B8975A"/><rect class="g" x="22" y="17" width="4" height="4" fill="#B8975A"/><rect class="g" x="31" y="17" width="4" height="4" fill="#B8975A"/></symbol><symbol id="i-fabrica" viewBox="0 0 48 48"><title>Fabricación</title><path fill-rule="evenodd" d="M4 16h40v22h-40z M7 19v16h34v-16z"/><rect x="32" y="4" width="7" height="12"/><rect x="10" y="22" width="8" height="8"/><rect x="22" y="22" width="8" height="8"/><rect class="g" x="4" y="38" width="40" height="6" fill="#B8975A"/></symbol><symbol id="i-proyecto" viewBox="0 0 48 48"><title>Entendemos su proyecto</title><rect x="4" y="4" width="12" height="20"/><path fill-rule="evenodd" d="M20 4h24v20h-24z M23 7v14h18v-14z"/><rect class="g" x="4" y="28" width="40" height="6" fill="#B8975A"/><rect x="4" y="38" width="18" height="3"/><rect x="26" y="38" width="18" height="3"/></symbol></svg>
+<div class="bar"><img src="img/brand/isotipo.svg" alt=""><b>LIMIT MODULAR</b><span style="opacity:.6">Manual de marca</span>
+<nav><a href="#logo">Logo</a><a href="#color">Color</a><a href="#tipo">Tipografía</a><a href="#iconos">Íconos</a><a href="#web">Web</a><a href="#foto">Fotografía</a><a href="index.html">Volver al sitio ›</a></nav></div>
+
+<header class="cover">
+  <img src="brand/logo/propuestas/kits/03-su-espacio/limit-modular-03-su-espacio-horizontal-oscuro.svg" alt="Limit Modular">
+  <h1>MANUAL DE MARCA</h1>
+  <p>Cómo usar el logo, los colores, la tipografía y los íconos de Limit Modular para que todo se vea de la misma empresa.</p>
+  <img class="big" src="img/brand/isotipo.svg" alt="">
+</header>
+
+<section id="concepto">
+  <div class="n">01 · CONCEPTO</div>
+  <h2>Su espacio.</h2>
+  <p class="lead">El isotipo se arma como se arma un proyecto: un muro de acero, una base dorada y un módulo abierto, listo para que el cliente lo complete. Todo lo demás nace de esas tres piezas.</p>
+  <div class="build">
+    <svg viewBox="-8 -8 116 116" aria-label="Construcción del isotipo">
+      <defs><pattern id="gr" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M6 0H0V6" fill="none" stroke="#d9d4ca" stroke-width=".3"/></pattern></defs>
+      <rect x="-8" y="-8" width="116" height="116" fill="url(#gr)"/>
+      <rect x="0" y="66" width="100" height="34" fill="#B8975A"/><rect x="0" y="0" width="30" height="60" fill="#A7ADB5"/>
+      <path fill="#A7ADB5" fill-rule="evenodd" d="M36 0h64v60H36zM42 6v48h52V6z"/>
+      <g fill="none" stroke="#10213D" stroke-width=".5" stroke-dasharray="2 2"><path d="M30 -6V106M36 -6V106M-6 60H106M-6 66H106"/></g>
+      <g font-family="Inter" font-size="4.5" fill="#10213D"><text x="31" y="-2">6</text><text x="101" y="64">6</text></g>
+    </svg>
+    <ol>
+      <li><b>Muro de acero.</b> Bloque macizo de 30 × 60: la estructura.</li>
+      <li><b>Módulo abierto.</b> Marco de 64 × 60 con perfil de 6: el espacio del cliente.</li>
+      <li><b>Base dorada.</b> 100 × 34: el terreno y la terminación.</li>
+      <li><b>Junta de 6.</b> La misma separación entre todas las piezas. Esquinas siempre rectas.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="logo">
+  <div class="n">02 · LOGO</div>
+  <h2>Versiones.</h2>
+  <p class="lead">Horizontal para la web, documentos y vehículos. Vertical para formatos cuadrados. El isotipo solo, para íconos, redes y piezas pequeñas.</p>
+  <div class="grid g2">
+    <div class="tile t-d"><img src="brand/logo/propuestas/kits/03-su-espacio/limit-modular-03-su-espacio-horizontal-oscuro.svg" alt=""><small>Horizontal · fondo oscuro</small></div>
+    <div class="tile t-l"><img src="brand/logo/propuestas/kits/03-su-espacio/limit-modular-03-su-espacio-horizontal-claro.svg" alt=""><small>Horizontal · fondo claro</small></div>
+  </div>
+  <div class="grid g4">
+    <div class="tile t-d"><img src="brand/logo/propuestas/kits/03-su-espacio/limit-modular-03-su-espacio-vertical-oscuro.svg" alt=""><small>Vertical</small></div>
+    <div class="tile t-l"><img src="brand/logo/propuestas/kits/03-su-espacio/limit-modular-03-su-espacio-vertical-claro.svg" alt=""><small>Vertical</small></div>
+    <div class="tile t-a"><img src="brand/logo/propuestas/kits/03-su-espacio/limit-modular-03-su-espacio-isotipo-oscuro.svg" alt=""><small>Isotipo</small></div>
+    <div class="tile t-l"><img src="brand/logo/propuestas/kits/03-su-espacio/limit-modular-03-su-espacio-isotipo-claro.svg" alt=""><small>Isotipo</small></div>
+    <div class="tile t-g"><img src="brand/logo/propuestas/kits/03-su-espacio/limit-modular-03-su-espacio-una-tinta-negro.svg" alt=""><small>Una tinta negro</small></div>
+    <div class="tile t-d"><img src="brand/logo/propuestas/kits/03-su-espacio/limit-modular-03-su-espacio-una-tinta-blanco.svg" alt=""><small>Una tinta blanco</small></div>
+  </div>
+  <div class="rule">
+    <div><b>Área de protección</b>Alrededor del logo, deje libre al menos el ancho del muro de acero (30 de 100 partes del isotipo).</div>
+    <div><b>Tamaño mínimo</b>Horizontal: 120 px o 30 mm de ancho. Isotipo: 24 px o 8 mm.</div>
+    <div><b>No hacer</b>No deformar, rotar, cambiar colores, agregar sombras ni poner el logo sobre fotos sin contraste.</div>
+    <div><b>Archivos</b>SVG para web e imprenta; PNG solo para presentaciones.</div>
+  </div>
+  <div class="dl"><a href="brand/logo/propuestas/kits/03-su-espacio/limit-modular-03-su-espacio-horizontal-oscuro.svg" download>Horizontal oscuro (SVG)</a><a href="brand/logo/propuestas/kits/03-su-espacio/limit-modular-03-su-espacio-horizontal-claro.svg" download>Horizontal claro (SVG)</a><a href="brand/logo/propuestas/kits/03-su-espacio/limit-modular-03-su-espacio-vertical-oscuro.svg" download>Vertical (SVG)</a><a href="brand/logo/propuestas/kits/03-su-espacio/limit-modular-03-su-espacio-isotipo-oscuro.svg" download>Isotipo (SVG)</a><a href="img/brand/iconos.svg" download>Íconos (SVG)</a></div>
+</section>
+
+<section id="color">
+  <div class="n">03 · COLOR</div>
+  <h2>Acero, oro y grafito.</h2>
+  <p class="lead">Los colores del material: acero y grafito como base, dorado solo para lo importante (la base del logo, el botón Cotizar, un dato clave). El azul es el color corporativo de la barra y los documentos.</p>
+  <div class="grid g4">
+    <div class="sw"><div style="background:#111318"></div><p><b>Grafito</b>#111318 · RGB 17 19 24</p></div>
+    <div class="sw"><div style="background:#A7ADB5"></div><p><b>Acero</b>#A7ADB5 · RGB 167 173 181</p></div>
+    <div class="sw"><div style="background:#B8975A"></div><p><b>Oro</b>#B8975A · RGB 184 151 90</p></div>
+    <div class="sw"><div style="background:#10213D"></div><p><b>Azul corporativo</b>#10213D · RGB 16 33 61</p></div>
+    <div class="sw"><div style="background:#F4F2EE;border-bottom:1px solid #e2dfd8"></div><p><b>Papel</b>#F4F2EE · RGB 244 242 238</p></div>
+    <div class="sw"><div style="background:#fff;border-bottom:1px solid #eee"></div><p><b>Blanco</b>#FFFFFF</p></div>
+    <div class="sw"><div style="background:linear-gradient(90deg,#111318 0 60%,#A7ADB5 60% 90%,#B8975A 90%)"></div><p><b>Proporción</b>60 grafito · 30 acero · 10 oro</p></div>
+    <div class="sw"><div style="background:linear-gradient(90deg,#10213D 0 70%,#F4F2EE 70% 92%,#B8975A 92%)"></div><p><b>Documentos</b>70 azul · 22 papel · 8 oro</p></div>
+  </div>
+</section>
+
+<section id="tipo">
+  <div class="n">04 · TIPOGRAFÍA</div>
+  <h2>Dos familias.</h2>
+  <p class="lead">Montserrat para la marca y los números grandes. Inter para todo lo que se lee. Ambas gratuitas (Google Fonts).</p>
+  <div class="grid g2">
+    <div class="type"><div class="a" style="font-family:Montserrat;font-weight:700;letter-spacing:.06em">LIMIT</div><div style="font-family:Montserrat;font-weight:500;letter-spacing:.42em;color:#A7ADB5;font-size:22px;margin-top:8px">MODULAR</div><p>Montserrat Bold 700 y Medium 500 · Logo, títulos de marca, cifras (Día 14, 20 días). Siempre en mayúsculas espaciadas.</p></div>
+    <div class="type"><div class="a" style="font-weight:700;letter-spacing:-.02em">Su espacio.</div><div style="font-size:20px;margin-top:10px">A su medida. Oficinas, bodegas y viviendas modulares.</div><p>Inter 400 a 700 · Titulares, textos, botones y formularios. Frases cortas, con punto final.</p></div>
+  </div>
+</section>
+
+<section id="iconos">
+  <div class="n">05 · ÍCONOS</div>
+  <h2>Hechos con las piezas del logo.</h2>
+  <p class="lead">Ningún ícono genérico: cada uno se dibuja en una grilla de 48 con las tres piezas del isotipo (bloque de acero, módulo calado con perfil de 3 y base dorada) y esquinas rectas. El acero toma el color del texto; el oro es fijo.</p>
+  <div class="grid g4"><figure class="ico"><div class="d"><svg><use href="#i-oficina"/></svg></div><div class="l"><svg><use href="#i-oficina"/></svg></div><figcaption>Oficina modular<code>i-oficina</code></figcaption></figure><figure class="ico"><div class="d"><svg><use href="#i-bodega"/></svg></div><div class="l"><svg><use href="#i-bodega"/></svg></div><figcaption>Bodega<code>i-bodega</code></figcaption></figure><figure class="ico"><div class="d"><svg><use href="#i-contenedor"/></svg></div><div class="l"><svg><use href="#i-contenedor"/></svg></div><figcaption>Contenedor marítimo<code>i-contenedor</code></figcaption></figure><figure class="ico"><div class="d"><svg><use href="#i-vivienda"/></svg></div><div class="l"><svg><use href="#i-vivienda"/></svg></div><figcaption>Vivienda<code>i-vivienda</code></figcaption></figure><figure class="ico"><div class="d"><svg><use href="#i-banos"/></svg></div><div class="l"><svg><use href="#i-banos"/></svg></div><figcaption>Baños y camarines<code>i-banos</code></figcaption></figure><figure class="ico"><div class="d"><svg><use href="#i-despacho"/></svg></div><div class="l"><svg><use href="#i-despacho"/></svg></div><figcaption>Despacho<code>i-despacho</code></figcaption></figure><figure class="ico"><div class="d"><svg><use href="#i-montaje"/></svg></div><div class="l"><svg><use href="#i-montaje"/></svg></div><figcaption>Montaje con grúa<code>i-montaje</code></figcaption></figure><figure class="ico"><div class="d"><svg><use href="#i-medida"/></svg></div><div class="l"><svg><use href="#i-medida"/></svg></div><figcaption>A su medida<code>i-medida</code></figcaption></figure><figure class="ico"><div class="d"><svg><use href="#i-plazo"/></svg></div><div class="l"><svg><use href="#i-plazo"/></svg></div><figcaption>20 días<code>i-plazo</code></figcaption></figure><figure class="ico"><div class="d"><svg><use href="#i-ubicacion"/></svg></div><div class="l"><svg><use href="#i-ubicacion"/></svg></div><figcaption>Su terreno<code>i-ubicacion</code></figcaption></figure><figure class="ico"><div class="d"><svg><use href="#i-cotizar"/></svg></div><div class="l"><svg><use href="#i-cotizar"/></svg></div><figcaption>Cotización<code>i-cotizar</code></figcaption></figure><figure class="ico"><div class="d"><svg><use href="#i-contacto"/></svg></div><div class="l"><svg><use href="#i-contacto"/></svg></div><figcaption>Conversemos<code>i-contacto</code></figcaption></figure><figure class="ico"><div class="d"><svg><use href="#i-fabrica"/></svg></div><div class="l"><svg><use href="#i-fabrica"/></svg></div><figcaption>Fabricación<code>i-fabrica</code></figcaption></figure><figure class="ico"><div class="d"><svg><use href="#i-proyecto"/></svg></div><div class="l"><svg><use href="#i-proyecto"/></svg></div><figcaption>Entendemos su proyecto<code>i-proyecto</code></figcaption></figure></div>
+  <p class="lead" style="margin-top:22px;font-size:14px">Uso en HTML: <code>&lt;svg&gt;&lt;use href="img/brand/iconos.svg#i-oficina"/&gt;&lt;/svg&gt;</code></p>
+</section>
+
+<section id="web" class="dark">
+  <div class="n">06 · ELEMENTOS DE LA WEB</div>
+  <h2>El sistema en el sitio.</h2>
+  <p class="lead">Los íconos animados de "Por qué Limit Modular" salen del isotipo hacia el lado. La I de LIMIT es una viga colgada de la grúa. Todo usa las mismas piezas.</p>
+  <div class="grid g3"><figure class="w"><svg class="iso-x x1" viewBox="0 0 320 100" aria-hidden="true"><rect class="g" x="0" y="66" width="100" height="34"/><rect class="s" x="0" y="0" width="30" height="60"/><g class="pull"><path class="s" fill-rule="evenodd" d="M36 0h64v60H36zM42 6v48h52V6z"/><path class="out" d="M100 3H314V57H100" fill="none"/><path class="dim" d="M106 84H314M106 78v12M314 78v12"/></g></svg><figcaption>01 · A su medida: el módulo se extiende y se acota.</figcaption></figure><figure class="w"><svg class="iso-x x2" viewBox="0 0 320 100" aria-hidden="true"><rect class="s" x="0" y="0" width="30" height="60"/><path class="s" fill-rule="evenodd" d="M36 0h64v60H36zM42 6v48h52V6z"/><rect class="g" x="0" y="66" width="100" height="34"/><rect class="g run" x="100" y="66" width="200" height="34"/><rect class="s end" x="304" y="40" width="16" height="60"/></svg><figcaption>02 · De principio a fin: la base dorada recorre el proceso.</figcaption></figure><figure class="w"><svg class="iso-x x3" viewBox="0 0 320 100" aria-hidden="true"><rect class="g" x="0" y="66" width="100" height="34"/><path class="s" fill-rule="evenodd" d="M36 0h64v60H36zM42 6v48h52V6z"/><rect class="s ghost" x="0" y="0" width="30" height="60"/><g class="go"><path class="trail" d="M-40 14h30M-56 30h46M-40 46h30"/><rect class="s" x="0" y="0" width="30" height="60"/></g></svg><figcaption>03 · Despacho: el bloque de acero viaja a su terreno.</figcaption></figure></div>
+  <div class="grid g3" style="color:var(--ink)">
+    <div class="el"><h4>Barra superior</h4><div class="navd"><img src="img/brand/isotipo.svg" alt=""><b>LIMIT</b> MODULAR<i></i>Soluciones modulares<a class="pill" href="#web">Cotizar</a></div><h4>Azul corporativo, un solo botón dorado.</h4></div>
+    <div class="el"><h4>Botones</h4><a class="pill" href="#web">Cotizar</a><a class="btnb" href="#web">Consultar mi destino</a><h4>Píldora dorada solo para cotizar.</h4></div>
+    <div class="el"><h4>Viga I</h4><div class="beam">L<svg viewBox="0 0 34 70" preserveAspectRatio="none"><path d="M0 0H34V9H22V61H34V70H0V61H12V9H0Z" fill="#B8975A"/></svg>MIT</div><span class="eyb">Antetítulo en oro</span><h4>Títulos cortos con punto final.</h4></div>
+  </div>
+</section>
+
+<section id="foto">
+  <div class="n">07 · FOTOGRAFÍA</div>
+  <h2>Proyectos reales.</h2>
+  <p class="lead">Solo fotos de módulos fabricados y entregados: luz natural, el módulo completo y su entorno. Nada de imágenes de banco ni generadas por IA.</p>
+  <div class="grid g4">
+    <div class="ph"><img src="img/reales/habitacional-atardecer.webp" alt=""><span>Sí</span></div>
+    <div class="ph"><img src="img/reales/habitacional-bosque.webp" alt=""><span>Sí</span></div>
+    <div class="ph"><img src="img/reales/estar-cocina.webp" alt=""><span>Sí</span></div>
+    <div class="ph no"><img src="img/reales/bodega-verde.webp" alt=""><span>No: filtros fuertes</span></div>
+  </div>
+  <div class="rule">
+    <div><b>Sí</b>Encuadre recto, a la altura de los ojos, módulo completo, cielo o entorno real. Interiores ordenados y con luz.</div>
+    <div><b>No</b>Filtros, logos de otras empresas, capturas de pantalla, personas sin autorización, imágenes de IA.</div>
+  </div>
+</section>
+
+<section id="aplicaciones" class="app">
+  <div class="n">08 · APLICACIONES</div>
+  <h2>En terreno.</h2>
+  <p class="lead">Contenedores, vehículos, papelería y redes con el mismo sistema.</p>
+  <img src="brand/logo/propuestas/kits/03-su-espacio/Limit-Modular-03-su-espacio-aplicaciones.png" alt="Aplicaciones del logo" loading="lazy">
+</section>
+
+<footer>Limit Modular SpA · Manual de marca 2026 · <a href="index.html">limit-modular</a></footer>
+</body>
+</html>

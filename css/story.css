@@ -113,8 +113,9 @@
 
 @media (max-width:834px){
   #story .sc-grua .hl{grid-template-columns:1fr;gap:8px}
-  #story .sc-grua .card{padding:12px 14px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline}
-  #story .sc-grua .card h4{margin-top:0}#story .sc-grua .card p{grid-column:2;font-size:13px}
+  #story .sc-grua .card{padding:10px 14px;display:grid;grid-template-columns:96px 1fr;column-gap:14px;align-items:center;border-radius:14px}
+  #story .sc-grua .card .iso-x{margin:0;max-width:96px}
+  #story .sc-grua .card h4{margin-top:0;font-size:16px}
   #story .sc-grua .num{font-size:20px}
   #story .sc-grua .g-about p{font-size:15px}
   #story .sc-portal .cfg{grid-template-columns:1fr;gap:6px}
@@ -201,3 +202,11 @@
 #story .sc-obra #lpFoto{aspect-ratio:16/10;object-fit:cover}
 #story .sc-obra #lpPlan{max-height:200px;object-fit:contain}
 @media (max-width:834px){#story .sc-portal .ov-b{grid-template-columns:1fr;gap:14px}#story .mod{height:46px;padding:0 14px}#story .mod b{font-size:15px}#story .mod span{font-size:12px}#story .iso-x{max-width:150px;margin-bottom:0}}
+/* acabado de cámara: viñeta suave y grano de película sobre el 3D */
+#story .stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 95% at 55% 50%,transparent 58%,rgba(8,10,14,.38) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#story .sc-ruta .stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(10,14,22,.55),rgba(10,14,22,.18) 45%,transparent 65%)}
+#story.static .stage::after,#story.static .stage::before{display:none}
+/* íconos propios (img/brand/iconos.svg, geometría del isotipo) */
+#story .steps .ic{display:block;width:30px;height:30px;color:#A7ADB5;fill:currentColor;margin-bottom:8px;opacity:.45;transition:opacity .4s}
+#story .steps li.on .ic{opacity:1}
+@media (max-width:834px){#story .steps .ic{width:22px;height:22px;margin-bottom:4px}}
