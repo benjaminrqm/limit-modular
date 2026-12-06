@@ -156,6 +156,7 @@ function makeGrua(sec) {
       const ws = seg(p, .44, .52);
       word.style.opacity = .25 + .75 * ws; sub.style.opacity = ws; sub.style.transform = `translateY(${(1 - ws) * 14}px)`;
       const a = seg(p, .5, .62) * (1 - seg(p, .74, .8)), b = seg(p, .8, .9);
+      if (G.h < 800 || G.w < 834) { const k2 = 1 - Math.max(a, b) * .88; word.style.opacity = (.25 + .75 * ws) * k2; sub.style.opacity = ws * k2; }
       why.style.opacity = a; why.classList.toggle('in', a > .5); why.style.transform = `translateY(${(1 - seg(p, .5, .62)) * 30}px)`; why.style.visibility = a > .01 ? 'visible' : 'hidden';
       about.style.opacity = b; about.style.transform = `translateY(${(1 - b) * 30}px)`; about.style.visibility = b > .01 ? 'visible' : 'hidden';
     }
