@@ -492,7 +492,7 @@ function makeRuta(renderer) {
       cp.copy(K[i][1]).lerp(K[i + 1][1], f); cl.copy(K[i][2]).lerp(K[i + 1][2], f);
       camera.position.set(ds + cp.x, cp.y, cp.z); handheld(camera, time);
       camera.lookAt(ds + cl.x, cl.y + truck.body.position.y * .5, cl.z);
-      camera.filmOffset = camera.aspect > 1.3 ? -6.5 * (1 - k * .55) : 0; camera.updateProjectionMatrix();
+      camera.filmOffset = -6.5 * (1 - k * .55) * clamp((camera.aspect - 1.3) / 1.4); camera.updateProjectionMatrix();
       world.follow(v3(ds, 0, 0), camera, time);
     }
   };
