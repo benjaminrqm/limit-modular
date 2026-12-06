@@ -490,7 +490,8 @@ function makeRuta(renderer) {
       const k = clamp(ds / 230);
       const i = k < K[1][0] ? 0 : 1, f = io(seg(k, K[i][0], K[i + 1][0]));
       cp.copy(K[i][1]).lerp(K[i + 1][1], f); cl.copy(K[i][2]).lerp(K[i + 1][2], f);
-      camera.position.set(ds + cp.x, cp.y, cp.z); handheld(camera, time);
+      const far = clamp(2.6 / camera.aspect, 1, 2.3);                                // pantallas angostas: la cámara se aleja para ver el camión entero
+      camera.position.set(ds + cp.x * far, cp.y * (1 + (far - 1) * .25), cp.z * far); handheld(camera, time);
       camera.lookAt(ds + cl.x, cl.y + truck.body.position.y * .5, cl.z);
       camera.filmOffset = -6.5 * (1 - k * .55) * clamp((camera.aspect - 1.3) / 1.4); camera.updateProjectionMatrix();
       world.follow(v3(ds, 0, 0), camera, time);

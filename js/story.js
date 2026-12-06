@@ -188,7 +188,7 @@ async function init() {
   try {
     await Promise.race([document.fonts.load('700 80px Montserrat'), new Promise(r => setTimeout(r, 1500))]);
     await document.fonts.load('500 40px Montserrat').catch(() => {});
-    [THREEmod, S] = await Promise.all([import('three'), import('./scenes.js?v=8')]);
+    [THREEmod, S] = await Promise.all([import('three'), import('./scenes.js?v=9')]);
     renderer = new THREEmod.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     if (!renderer.getContext()) throw new Error('sin WebGL');
   } catch (e) { console.warn('Historia en modo estático:', e); return staticMode(canvases); }
