@@ -170,7 +170,7 @@ async function init() {
   try {
     await Promise.race([document.fonts.load('700 80px Montserrat'), new Promise(r => setTimeout(r, 1500))]);
     await document.fonts.load('500 40px Montserrat').catch(() => {});
-    [THREEmod, S] = await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'), import('./scenes.js')]);
+    [THREEmod, S] = await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'), import('./scenes.js?v=2')]);
     renderer = new THREEmod.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     if (!renderer.getContext()) throw new Error('sin WebGL');
   } catch (e) { console.warn('Historia en modo estático:', e); return staticMode(canvases); }
