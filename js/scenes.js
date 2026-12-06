@@ -74,18 +74,21 @@ function textures() {
     x.lineWidth = 12; x.strokeRect(6, 6, w - 12, h - 12);
     x.lineWidth = 7; x.beginPath(); x.moveTo(8, 8); x.lineTo(w - 8, h - 8); x.moveTo(w - 8, 8); x.lineTo(8, h - 8); x.stroke();
   });
-  T.facade = tex(1024, 438, (x, w, h) => {
-    x.fillStyle = '#1a1d23'; x.fillRect(0, 0, w, h);
-    for (let i = 0; i <= w; i += 64) { x.fillStyle = 'rgba(255,255,255,.05)'; x.fillRect(i, 0, 2, h); }
-    [[70, 300], [400, 260], [700, 260]].forEach(([wx, ww]) => {
-      const g = x.createLinearGradient(0, 90, 0, 330); g.addColorStop(0, '#5d6a7c'); g.addColorStop(.5, '#2b3340'); g.addColorStop(1, '#3c4656');
-      x.fillStyle = g; x.fillRect(wx, 90, ww, 240);
-      x.fillStyle = 'rgba(255,230,180,.16)'; x.fillRect(wx, 90, ww, 240);
-      x.fillStyle = '#0e1014'; x.fillRect(wx, 90, ww, 8); x.fillRect(wx, 322, ww, 8); x.fillRect(wx + ww / 2 - 3, 90, 6, 240);
+  T.facade = tex(1024, 438, (x, w, h) => {      // como sus módulos reales: acero negro corrugado, ventanas con marco madera y rejas
+    corrugate(x, w, h, '#1c1e22', '#2c2f35', '#101114', 16); rails(x, w, h);
+    [[90, 230], [420, 360], [850, 120]].forEach(([wx, ww]) => {
+      const y0 = 110, wh = 200;
+      x.fillStyle = '#121316'; x.fillRect(wx - 12, y0 - 12, ww + 24, wh + 24);
+      x.fillStyle = '#7a3a22'; x.fillRect(wx - 6, y0 - 6, ww + 12, wh + 12);           // marco color madera
+      const g = x.createLinearGradient(0, y0, 0, y0 + wh); g.addColorStop(0, '#9fb4c8'); g.addColorStop(.55, '#d9d6cc'); g.addColorStop(1, '#6f7a70');
+      x.fillStyle = g; x.fillRect(wx, y0, ww, wh);
+      x.fillStyle = 'rgba(255,236,200,.18)'; x.fillRect(wx, y0, ww, wh);
+      x.fillStyle = '#7a3a22'; x.fillRect(wx + ww / 2 - 4, y0, 8, wh);
+      x.fillStyle = '#0d0e10'; for (let i = 1; i < 9; i++) x.fillRect(wx - 8, y0 + i * wh / 9 - 4, ww + 16, 8); // rejas horizontales
     });
-    x.fillStyle = '#B8975A'; x.fillRect(0, h - 26, w, 12);
+    x.fillStyle = '#ffe9b8'; [[350, 70], [800, 70]].forEach(([lx, ly]) => { x.fillRect(lx, ly, 18, 26); });    // faroles
   });
-  T.end = tex(512, 438, (x, w, h) => { x.fillStyle = '#1a1d23'; x.fillRect(0, 0, w, h); for (let i = 0; i <= w; i += 64) { x.fillStyle = 'rgba(255,255,255,.05)'; x.fillRect(i, 0, 2, h); } x.fillStyle = '#B8975A'; x.fillRect(0, h - 26, w, 12); });
+  T.end = tex(512, 438, (x, w, h) => { corrugate(x, w, h, '#1c1e22', '#2c2f35', '#101114', 16); rails(x, w, h); });
   T.wood = tex(512, 512, (x, w, h) => {
     for (let i = 0; i < 16; i++) { x.fillStyle = `hsl(32,${28 + Math.random() * 8}%,${48 + Math.random() * 8}%)`; x.fillRect(0, i * 32, w, 32); x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(0, i * 32, w, 2); }
     noise(x, w, h, 4000, .08);
@@ -449,6 +452,5 @@ export function createScenes(renderer, planCanvases) {
   const planTex = planCanvases.map(c => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-  const portal = makePortal();
-  return { ruta: makeRuta(), portal, obra: makeObra(planTex) };
+  return { ruta: makeRuta(), obra: makeObra(planTex) };
 }

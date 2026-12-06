@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=4">
-<link rel="stylesheet" href="css/story.css?v=4">
+<link rel="stylesheet" href="css/styles.css?v=6">
+<link rel="stylesheet" href="css/story.css?v=6">
 </head>
 <body>
 <nav class="gnav" aria-label="Global">
@@ -134,37 +134,9 @@
     </div>
   </section>
 
-  <!-- 3 · PORTAL: detrás del camión se abren las puertas y entramos al contenedor -->
-  <section class="sc sc-portal" id="empresas-info" data-scene="portal" style="--len:460vh">
-    <span class="anchor" id="medida" style="top:84%"></span>
-    <div class="pin">
-      <div class="stage"><canvas class="snap"></canvas></div>
-      <div class="fade" aria-hidden="true"></div>
-      <div class="ov ov-a">
-        <div class="eyebrow">Soluciones corporativas</div>
-        <h2 class="head">Espacios para su equipo.<br><span class="grad">Infraestructura para su operación.</span></h2>
-        <p class="lead">Oficinas, baños y camarines <strong>para faenas y contratistas.</strong></p>
-        <div class="ctas"><a class="btn" href="#contacto">Cotizar para mi empresa</a></div>
-      </div>
-      <div class="ov ov-b">
-        <div class="ovb-t">
-          <div class="eyebrow">Un proyecto propio</div>
-          <h2 class="head">El mismo sistema.<br>Su propia visión.</h2>
-          <p class="lead">Usted define cada detalle.</p>
-        </div>
-        <!-- tres módulos apilados, uno por cada pieza del isotipo: contorno, acero y base dorada -->
-        <div class="stack">
-          <div class="mod m-line"><b>Distribución</b><span>Ambientes y accesos</span></div>
-          <div class="mod m-steel"><b>Terminaciones</b><span>Revestimiento y aislación</span></div>
-          <div class="mod m-gold"><b>Equipamiento</b><span>Electricidad, agua y clima</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- 4 · OBRA: llega el camión, la grúa baja cada módulo y el edificio se arma; al final, selector de niveles -->
-  <section class="sc sc-obra" id="proceso" data-scene="obra" style="--len:1000vh">
-    <span class="anchor" id="empresas" style="top:86%"></span>
+  <section class="sc sc-obra" id="proceso" data-scene="obra" style="--len:640vh">
+    <span class="anchor" id="empresas" style="top:86%"></span><span class="anchor" id="medida" style="top:86%"></span>
     <div class="pin">
       <div class="stage"><canvas class="snap"></canvas></div>
       <div class="ob-build">
@@ -175,9 +147,9 @@
         <div class="dia" aria-live="off"><span>Día</span><b id="diaN">01</b><em id="diaF">Entendemos su proyecto</em></div>
         <ol class="steps">
           <li data-day="1"><div class="n">Día 1</div><h4>Entendemos su proyecto</h4><p>Uso, medidas y destino.</p></li>
-          <li data-day="4"><div class="n">Día 4</div><h4>Preparamos su propuesta</h4><p>Precio y condiciones.</p></li>
-          <li data-day="8"><div class="n">Día 8</div><h4>Fabricamos</h4><p>Le informamos el avance.</p></li>
-          <li data-day="20"><div class="n">Día 20</div><h4>Entregamos y montamos</h4><p>Traslado y descarga.</p></li>
+          <li data-day="3"><div class="n">Día 3</div><h4>Preparamos su propuesta</h4><p>Precio y condiciones.</p></li>
+          <li data-day="6"><div class="n">Día 6</div><h4>Fabricamos</h4><p>Le informamos el avance.</p></li>
+          <li data-day="14"><div class="n">Día 14</div><h4>Entregamos y montamos</h4><p>Traslado y descarga.</p></li>
         </ol>
         <p class="ob-note">Proyecto de ejemplo. Plazos referenciales.</p>
         <div class="delivery">
@@ -291,6 +263,6 @@
 <div class="lens" id="lens" aria-hidden="true"></div>
 
 <script src="js/main.js" defer></script>
-<script type="module" src="js/story.js?v=5"></script>
+<script type="module" src="js/story.js?v=6"></script>
 </body>
 </html>

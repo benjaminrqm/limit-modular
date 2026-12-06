@@ -227,3 +227,6 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
 @media (max-width:1100px){.gnav .hide-m{display:none}}
 @media (max-width:420px){.gnav .logo em,.gnav .logo .sep{display:none}}
 .gnav li{display:flex;align-items:center}
+
+/* azul corporativo de la barra superior */
+.gnav{background:rgba(16,33,61,.94)}

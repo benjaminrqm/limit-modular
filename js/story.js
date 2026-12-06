@@ -172,7 +172,7 @@ async function init() {
   try {
     await Promise.race([document.fonts.load('700 80px Montserrat'), new Promise(r => setTimeout(r, 1500))]);
     await document.fonts.load('500 40px Montserrat').catch(() => {});
-    [THREEmod, S] = await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'), import('./scenes.js?v=4')]);
+    [THREEmod, S] = await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'), import('./scenes.js?v=6')]);
     renderer = new THREEmod.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     if (!renderer.getContext()) throw new Error('sin WebGL');
   } catch (e) { console.warn('Historia en modo estático:', e); return staticMode(canvases); }
@@ -186,7 +186,6 @@ async function init() {
   const by = n => secs.find(s => s.name === n);
   const grua = makeGrua(by('grua').el);
   const track = $('.sc-ruta .track'), road = $('.sc-ruta .road');
-  const P = by('portal').el, ovA = $('.ov-a', P), ovB = $('.ov-b', P), fade = $('.fade', P);
   const O = by('obra').el, build = $('.ob-build', O), sel = $('.ob-sel', O), diaN = $('#diaN'), diaF = $('#diaF');
   const steps = [...O.querySelectorAll('.steps li')], delivery = $('.delivery', O), tip = $('#lvlTip'), panel = $('#lvlPanel');
   const PH = steps.map(li => ({ day: +li.dataset.day, t: li.querySelector('h4').textContent }));
@@ -204,10 +203,8 @@ async function init() {
     const w = host.stage.clientWidth, h = host.stage.clientHeight;
     if (w === size[0] && h === size[1]) return;
     size = [w, h]; renderer.setSize(w, h, false);
-    [scenes.ruta.camera, scenes.portal.camera, scenes.obra.camera].forEach(c => { c.userData.fov ??= c.fov; c.aspect = w / h; c.fov = c.userData.fov * (c.aspect < 1 ? 1.45 : 1); c.updateProjectionMatrix(); });
+    [scenes.ruta.camera, scenes.obra.camera].forEach(c => { c.userData.fov ??= c.fov; c.aspect = w / h; c.fov = c.userData.fov * (c.aspect < 1 ? 1.45 : 1); c.updateProjectionMatrix(); });
   }
-  // la cámara interior del portal también
-  const portalInside = () => { const a = scenes.portal.active; return a; };
 
   let progress = function () {
     const vh = innerHeight;
@@ -249,23 +246,17 @@ async function init() {
     const t = now / 1000;
     const active = progress();
     // DOM: se actualiza siempre que la sección esté a la vista
-    const ru = by('ruta'), gr = by('grua'), po = by('portal'), ob = by('obra');
+    const ru = by('ruta'), gr = by('grua'), ob = by('obra');
     if (ru.vis > 0) {
       const q = seg(ru.p, .06, .96), max = Math.max(0, track.scrollWidth - road.clientWidth);
       track.style.transform = `translate3d(${-q * max}px,0,0)`; road.style.setProperty('--lane', -q * max * 1.4 + 'px');
     }
     if (gr.vis > 0) grua.update(gr.p, t);
-    if (po.vis > 0) {
-      const p = po.p;
-      ovA.style.opacity = 1 - seg(p, .18, .28); ovA.style.visibility = p < .3 ? 'visible' : 'hidden';
-      const b = seg(p, .84, .92); ovB.style.opacity = b; ovB.classList.toggle('in', b > .6); ovB.style.visibility = b > .01 ? 'visible' : 'hidden'; ovB.style.transform = `translateY(${(1 - b) * 30}px)`;
-      fade.style.opacity = p < .76 ? seg(p, .62, .74) : 1 - seg(p, .76, .88);
-    }
     if (ob.vis > 0) {
-      const p = ob.p, day = Math.round(p < .125 ? 1 + seg(p, 0, .125) * 19 : 20 + seg(p, .125, .8) * 10);
+      const p = ob.p, day = Math.round(p < .125 ? 1 + seg(p, 0, .125) * 13 : 14 + seg(p, .125, .8) * 6);
       diaN.textContent = String(day).padStart(2, '0');
       let ph = PH[0].t; PH.forEach(f => { if (day >= f.day) ph = f.t; });
-      if (day >= 30) ph = 'Entregado';
+      if (day >= 20) ph = 'Entregado';
       diaF.textContent = ph;
       steps.forEach((li, i) => li.classList.toggle('on', day >= PH[i].day));
       const dv = seg(p, .74, .77); delivery.style.opacity = dv; delivery.style.pointerEvents = dv > .5 && p < .82 ? 'auto' : 'none';
@@ -277,8 +268,7 @@ async function init() {
     attach(active); fit();
     const sc = scenes[active.name];
     sc.update(active.p, t);
-    if (active.name === 'portal') { const a = portalInside(); if (a.camera.aspect !== size[0] / size[1]) { a.camera.aspect = size[0] / size[1]; a.camera.updateProjectionMatrix(); } renderer.render(a.scene, a.camera); }
-    else renderer.render(sc.scene, sc.camera);
+    renderer.render(sc.scene, sc.camera);
     last = t;
   }
   addEventListener('resize', () => { size = [0, 0]; grua.layout(); });
