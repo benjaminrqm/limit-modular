@@ -1,6 +1,6 @@
 /* Limit Modular — animaciones de entrada y luz "liquid glass" sobre la chapa */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.rv,#heroImg').forEach(el=>io.observe(el));
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* Luz liquid glass sobre la chapa de contenedor:
    - con mouse: sigue el cursor con inercia
