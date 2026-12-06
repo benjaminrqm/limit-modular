@@ -10,11 +10,11 @@ const seg = (p, a, b) => clamp((p - a) / (b - a));
 const $ = (s, r = document) => r.querySelector(s);
 
 const LEVELS = [
-  { t: 'Baños y camarines', d: 'Distribución según la dotación de su faena: duchas, casilleros y servicios higiénicos.' },
-  { t: 'Bodega modular', d: 'Herramientas e insumos, junto a la obra. Estanterías y acceso según su operación.' },
-  { t: 'Oficinas modulares', d: 'Espacios de trabajo que llegan listos para trabajar.' },
-  { t: 'Salas de reuniones', d: 'Un lugar para reunir a su equipo en terreno, con la capacidad que necesite.' },
-  { t: 'Contenedor habitacional', d: 'Un contenedor. Hecho hogar: dormitorio, cocina y baño.' }
+  { t: 'Baños y camarines', d: 'Duchas, casilleros y servicios.', f: 'img/reales/bano-ducha.webp' },
+  { t: 'Bodega modular', d: 'Insumos y herramientas, a mano.', f: 'img/reales/bodega-interior.webp' },
+  { t: 'Oficinas modulares', d: 'Listas para trabajar.' },
+  { t: 'Salas de reuniones', d: 'Para su equipo, en terreno.' },
+  { t: 'Contenedor habitacional', d: 'Dormitorio, cocina y baño.', f: 'img/reales/estar-cocina.webp' }
 ];
 const nn = k => String(k + 1).padStart(2, '0');
 
@@ -100,6 +100,7 @@ function showPanel(k, canvases) {
   const panel = $('#lvlPanel');
   $('#lpN').textContent = 'Nivel ' + nn(k); $('#lpT').textContent = LEVELS[k].t; $('#lpD').textContent = LEVELS[k].d;
   if (canvases) { planURL[k] = planURL[k] || canvases[k].toDataURL('image/png'); $('#lpPlan').src = planURL[k]; }
+  const foto = $('#lpFoto'); if (LEVELS[k].f) { foto.src = LEVELS[k].f; foto.alt = LEVELS[k].t; foto.hidden = false; } else foto.hidden = true;
   panel.hidden = false;
 }
 
@@ -155,7 +156,7 @@ function makeGrua(sec) {
       const ws = seg(p, .44, .52);
       word.style.opacity = .25 + .75 * ws; sub.style.opacity = ws; sub.style.transform = `translateY(${(1 - ws) * 14}px)`;
       const a = seg(p, .5, .62) * (1 - seg(p, .74, .8)), b = seg(p, .8, .9);
-      why.style.opacity = a; why.style.transform = `translateY(${(1 - seg(p, .5, .62)) * 30}px)`; why.style.visibility = a > .01 ? 'visible' : 'hidden';
+      why.style.opacity = a; why.classList.toggle('in', a > .5); why.style.transform = `translateY(${(1 - seg(p, .5, .62)) * 30}px)`; why.style.visibility = a > .01 ? 'visible' : 'hidden';
       about.style.opacity = b; about.style.transform = `translateY(${(1 - b) * 30}px)`; about.style.visibility = b > .01 ? 'visible' : 'hidden';
     }
   };
@@ -170,7 +171,7 @@ async function init() {
   try {
     await Promise.race([document.fonts.load('700 80px Montserrat'), new Promise(r => setTimeout(r, 1500))]);
     await document.fonts.load('500 40px Montserrat').catch(() => {});
-    [THREEmod, S] = await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'), import('./scenes.js?v=3')]);
+    [THREEmod, S] = await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'), import('./scenes.js?v=4')]);
     renderer = new THREEmod.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     if (!renderer.getContext()) throw new Error('sin WebGL');
   } catch (e) { console.warn('Historia en modo estático:', e); return staticMode(canvases); }
@@ -256,14 +257,14 @@ async function init() {
     if (po.vis > 0) {
       const p = po.p;
       ovA.style.opacity = 1 - seg(p, .18, .28); ovA.style.visibility = p < .3 ? 'visible' : 'hidden';
-      const b = seg(p, .84, .92); ovB.style.opacity = b; ovB.style.visibility = b > .01 ? 'visible' : 'hidden'; ovB.style.transform = `translateY(${(1 - b) * 30}px)`;
+      const b = seg(p, .84, .92); ovB.style.opacity = b; ovB.classList.toggle('in', b > .6); ovB.style.visibility = b > .01 ? 'visible' : 'hidden'; ovB.style.transform = `translateY(${(1 - b) * 30}px)`;
       fade.style.opacity = p < .76 ? seg(p, .62, .74) : 1 - seg(p, .76, .88);
     }
     if (ob.vis > 0) {
-      const p = ob.p, q = seg(p, 0, .8), day = Math.round(1 + q * 59);
-      diaN.textContent = String(day).padStart(3, '0');
+      const p = ob.p, day = Math.round(p < .125 ? 1 + seg(p, 0, .125) * 19 : 20 + seg(p, .125, .8) * 10);
+      diaN.textContent = String(day).padStart(2, '0');
       let ph = PH[0].t; PH.forEach(f => { if (day >= f.day) ph = f.t; });
-      if (day >= 60) ph = 'Entregado';
+      if (day >= 30) ph = 'Entregado';
       diaF.textContent = ph;
       steps.forEach((li, i) => li.classList.toggle('on', day >= PH[i].day));
       const dv = seg(p, .74, .77); delivery.style.opacity = dv; delivery.style.pointerEvents = dv > .5 && p < .82 ? 'auto' : 'none';
