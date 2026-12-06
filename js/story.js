@@ -109,12 +109,12 @@ function makeGrua(sec) {
   const hook = $('.hook', load), slings = $('.slings', load), beam = $('.beam', load);
   const word = $('.word', sec), sub = $('.word-sub', sec), slot = $('.slot', word);
   const why = $('.g-why', sec), about = $('.g-about', sec);
-  const JY = 110; // altura del brazo de la grúa
+  const JY = 140; // altura del brazo de la grúa
   let G = null;
   function layout() {
     const w = pin.clientWidth, h = pin.clientHeight;
     const f = parseFloat(getComputedStyle(word).fontSize);
-    const top = clamp(h * .2, 150, 230);
+    const top = clamp(h * .22, 185, 260);
     word.style.top = top + 'px'; sub.style.top = (top + f * .98) + 'px';
     const sr = slot.getBoundingClientRect(), pr = pin.getBoundingClientRect();
     const cx = sr.left - pr.left + sr.width / 2;
