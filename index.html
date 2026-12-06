@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/story.css">
 </head>
 <body>
 <nav class="gnav" aria-label="Global">
@@ -63,147 +64,162 @@
   <div class="caption">Oficinas modulares · Imagen referencial</div>
 </header>
 
-<!-- PRODUCT TILES -->
-<main id="productos">
-  <div class="tiles">
-    <article class="tile full rv">
-      <span class="tag">Empresas y proyectos</span>
-      <h3>Oficinas modulares</h3>
-      <p>Espacios de trabajo que llegan listos para trabajar.</p>
-      <div class="links"><a class="btn" href="#contacto">Cotizar</a><a class="btn ghost" href="#medida">Más información</a></div>
-      <figure><img loading="lazy" src="img/oficina-exterior.webp" alt="Módulo de oficina con puerta y ventanas laterales"></figure>
-    </article>
+<!-- ===================== HISTORIA CON SCROLL =====================
+     4 escenas fijadas (sticky) que avanzan con el scroll. Mismo contenido del sitio; js/story.js las anima.
+     Sin WebGL o con "reducir movimiento", #story recibe .static y todo se muestra como página normal. -->
+<div id="story" class="static">
 
-    <article class="tile dark cx rv"><div class="ribs"></div>
-      <span class="tag">Almacenamiento</span>
-      <h3>Contenedores marítimos</h3>
-      <p>20 y 40 pies. Guardar o habilitar.</p>
-      <div class="links"><a class="btn" href="#contacto">Cotizar</a><a class="btn ghost" href="#faq">Más información</a></div>
-      <figure><img loading="lazy" src="img/maritimo.webp" alt="Contenedores marítimos"></figure>
-    </article>
-
-    <article class="tile rv d1">
-      <span class="tag">3 × 2 m</span>
-      <h3>Bodegas modulares</h3>
-      <p>Herramientas e insumos, junto a la obra.</p>
-      <div class="links"><a class="btn" href="#contacto">Cotizar</a><a class="btn ghost" href="#faq">Más información</a></div>
-      <figure><img loading="lazy" src="img/bodega.webp" alt="Bodegas modulares"></figure>
-    </article>
-
-    <article class="tile rv">
-      <span class="tag">Viviendas</span>
-      <h3>Viviendas modulares</h3>
-      <p>Su casa, con la distribución que imagina.</p>
-      <div class="links"><a class="btn" href="#contacto">Cotizar</a><a class="btn ghost" href="#medida">Ver galería</a></div>
-      <figure><img loading="lazy" src="img/casa-madera-1.webp" alt="Vivienda modular con revestimiento color madera"></figure>
-    </article>
-
-    <article class="tile dark cx rv d1"><div class="ribs"></div>
-      <span class="tag">Viviendas</span>
-      <h3>Contenedores habitacionales</h3>
-      <p>Un contenedor. Hecho hogar.</p>
-      <div class="links"><a class="btn" href="#contacto">Cotizar</a><a class="btn ghost" href="#medida">Ver galería</a></div>
-      <figure><img loading="lazy" src="img/habitacional-1.webp" alt="Contenedor habitacional con ventanales"></figure>
-    </article>
-
-    <article class="tile full rv" id="empresas">
-      <span class="tag">Soluciones corporativas</span>
-      <h3>Baños y camarines</h3>
-      <p>Distribución según la dotación de su faena.</p>
-      <div class="links"><a class="btn" href="#contacto">Cotizar</a><a class="btn ghost" href="#empresas-info">Empresas y faenas</a></div>
-      <figure><img loading="lazy" src="img/sanitario.webp" alt="Baños y camarines modulares"></figure>
-    </article>
-  </div>
-  <p class="note">Imágenes referenciales. Las medidas, terminaciones y disponibilidad se confirman en cada cotización.</p>
-</main>
-
-<!-- HIGHLIGHTS -->
-<section class="block" style="background:var(--soft)">
-  <div class="wrap">
-    <h2 class="head rv">Por qué Limit Modular.</h2>
-    <div class="hl">
-      <div class="card rv"><div class="num">01</div><h4>Configuración a medida</h4><p>Distribución según su necesidad, no según el catálogo.</p></div>
-      <div class="card rv d1"><div class="num">02</div><h4>Atención de principio a fin</h4><p>Una propuesta clara, con alcance y condiciones por escrito.</p></div>
-      <div class="card rv d2"><div class="num">03</div><h4>Despacho coordinado</h4><p>Evaluamos su destino en cualquier punto de Chile.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="block">
-  <div class="wrap split">
-    <div>
-      <div class="eyebrow rv" style="color:#bf4800">Somos Limit Modular</div>
-      <h2 class="head rv d1" style="margin-top:8px">Su idea merece un espacio a su altura.</h2>
-      <p class="body rv d2">Partimos por entender <strong>qué necesita, dónde lo necesita y cómo lo utilizará.</strong> Con esa información definimos una alternativa acorde con su proyecto y coordinamos sus características con fábrica.</p>
-      <p class="body rv d2">Desde una oficina hasta una vivienda o un espacio comercial: una propuesta personalizada, con el alcance y las condiciones por escrito.</p>
-      <p class="rv d3" style="margin-top:28px;font-size:19px"><a href="#contacto">Conversemos sobre su proyecto ›</a></p>
-    </div>
-    <img class="rv d1" loading="lazy" src="img/casa-madera-1.webp" alt="Fachada de vivienda modular color madera">
-  </div>
-</section>
-
-<!-- DARK SHOWCASE -->
-<section class="show cx" id="empresas-info"><div class="ribs"></div>
-  <div class="wrap">
-    <div class="eyebrow rv">Soluciones corporativas</div>
-    <h2 class="head rv d1" style="margin-top:8px">Espacios para su equipo.<br><span class="grad">Infraestructura para su operación.</span></h2>
-    <p class="lead rv d2">Oficinas para faena, salas de reuniones, baños, camarines y módulos de apoyo <strong>para empresas y contratistas.</strong></p>
-    <div class="ctas rv d3"><a class="btn" href="#contacto">Cotizar para mi empresa</a></div>
-  </div>
-  <img class="rv" loading="lazy" src="img/oficinas-industriales.webp" alt="Oficinas modulares en nave industrial">
-</section>
-
-<!-- CONFIG -->
-<section class="block config" id="medida">
-  <div class="wrap">
-    <div class="eyebrow rv" style="color:#bf4800">Un proyecto propio</div>
-    <h2 class="head rv d1" style="margin-top:8px">El mismo sistema.<br>Su propia visión.</h2>
-    <p class="lead rv d2">El uso del espacio define los detalles. <strong>Revisamos con usted cada requerimiento</strong> para incorporarlo expresamente en su propuesta.</p>
-    <div class="cfg">
-      <div class="card rv">
-        <svg viewBox="0 0 56 56" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"><rect x="6" y="10" width="44" height="36" rx="3"/><path d="M26 10v18M26 34v12M6 28h14M32 28h18"/></svg>
-        <h4>Distribución interior</h4><p>Ambientes, dimensiones y accesos.</p>
+  <!-- 1 · RUTA: pantalla partida. Arriba el camión en 3D, abajo la carretera con el catálogo -->
+  <section class="sc sc-ruta" id="productos" data-scene="ruta" style="--len:520vh">
+    <div class="pin">
+      <div class="stage"><canvas class="snap"></canvas></div>
+      <div class="ruta-head">
+        <span class="eyebrow">Catálogo · Venta y arriendo</span>
+        <h2>Lo llevamos hasta su terreno.</h2>
       </div>
-      <div class="card rv d1">
-        <svg viewBox="0 0 56 56" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"><path d="M8 16h40M8 24h40M8 32h40M8 40h40"/><rect x="6" y="10" width="44" height="36" rx="3"/></svg>
-        <h4>Terminaciones</h4><p>Revestimientos, aislación y aperturas.</p>
-      </div>
-      <div class="card rv d2">
-        <svg viewBox="0 0 56 56" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 6 14 32h14l-4 18 18-28H28z"/></svg>
-        <h4>Equipamiento</h4><p>Electricidad, sanitarios y climatización según cotización.</p>
+      <div class="road">
+        <div class="lane" aria-hidden="true"></div>
+        <div class="track">
+          <article class="pcard">
+            <img loading="lazy" src="img/oficina-exterior.webp" alt="Módulo de oficina con puerta y ventanas laterales">
+            <div class="pc-b"><span class="tag">Empresas y proyectos</span><h3>Oficinas modulares</h3><p>Espacios de trabajo que llegan listos para trabajar.</p>
+            <div class="links"><a class="btn" href="#contacto">Cotizar</a><a class="btn ghost" href="#medida">Más información</a></div></div>
+          </article>
+          <article class="pcard">
+            <img loading="lazy" src="img/maritimo.webp" alt="Contenedores marítimos">
+            <div class="pc-b"><span class="tag">Almacenamiento</span><h3>Contenedores marítimos</h3><p>20 y 40 pies. Guardar o habilitar.</p>
+            <div class="links"><a class="btn" href="#contacto">Cotizar</a><a class="btn ghost" href="#faq">Más información</a></div></div>
+          </article>
+          <article class="pcard">
+            <img loading="lazy" src="img/bodega.webp" alt="Bodegas modulares">
+            <div class="pc-b"><span class="tag">3 × 2 m</span><h3>Bodegas modulares</h3><p>Herramientas e insumos, junto a la obra.</p>
+            <div class="links"><a class="btn" href="#contacto">Cotizar</a><a class="btn ghost" href="#faq">Más información</a></div></div>
+          </article>
+          <article class="pcard">
+            <img loading="lazy" src="img/casa-madera-1.webp" alt="Vivienda modular con revestimiento color madera">
+            <div class="pc-b"><span class="tag">Viviendas</span><h3>Viviendas modulares</h3><p>Su casa, con la distribución que imagina.</p>
+            <div class="links"><a class="btn" href="#contacto">Cotizar</a><a class="btn ghost" href="#medida">Ver galería</a></div></div>
+          </article>
+          <article class="pcard">
+            <img loading="lazy" src="img/habitacional-1.webp" alt="Contenedor habitacional con ventanales">
+            <div class="pc-b"><span class="tag">Viviendas</span><h3>Contenedores habitacionales</h3><p>Un contenedor. Hecho hogar.</p>
+            <div class="links"><a class="btn" href="#contacto">Cotizar</a><a class="btn ghost" href="#medida">Ver galería</a></div></div>
+          </article>
+          <article class="pcard">
+            <img loading="lazy" src="img/sanitario.webp" alt="Baños y camarines modulares">
+            <div class="pc-b"><span class="tag">Soluciones corporativas</span><h3>Baños y camarines</h3><p>Distribución según la dotación de su faena.</p>
+            <div class="links"><a class="btn" href="#contacto">Cotizar</a><a class="btn ghost" href="#empresas-info">Empresas y faenas</a></div></div>
+          </article>
+        </div>
+        <p class="note">Imágenes referenciales. Las medidas, terminaciones y disponibilidad se confirman en cada cotización.</p>
       </div>
     </div>
-    <div class="chips rv">
-      <span class="chip">También cotizamos:</span>
-      <span class="chip">Baños y camarines</span>
-      <span class="chip">Espacios comerciales</span>
-      <span class="chip">Salas de reuniones</span>
-      <span class="chip">Módulos para faena</span>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- PROCESS -->
-<section class="block" id="proceso">
-  <div class="wrap">
-    <div class="eyebrow rv" style="color:#bf4800">Cómo trabajamos</div>
-    <h2 class="head rv d1" style="margin-top:8px">De la primera idea<br>al lugar que necesita.</h2>
-    <div class="steps">
-      <div class="step rv"><div class="n">Paso 1</div><h4>Entendemos su proyecto</h4><p>Uso, dimensiones, destino y la fecha en que necesita su espacio.</p></div>
-      <div class="step rv d1"><div class="n">Paso 2</div><h4>Preparamos su propuesta</h4><p>Configuración, conceptos incluidos, precio y condiciones comerciales.</p></div>
-      <div class="step rv d2"><div class="n">Paso 3</div><h4>Coordinamos con fábrica</h4><p>Confirmada la propuesta, gestionamos el pedido e informamos su avance.</p></div>
-      <div class="step rv d3"><div class="n">Paso 4</div><h4>Organizamos la entrega</h4><p>Traslado, descarga y acceso al terreno conforme a lo cotizado.</p></div>
-    </div>
-    <div class="delivery rv">
-      <div>
-        <h4>Traslado desde San Pedro, Melipilla.</h4>
-        <p>Coordinamos entregas en Chile, previa evaluación de ubicación, acceso y condiciones de descarga.</p>
+  <!-- 2 · GRÚA: la I de LIMIT es una viga colgada del gancho de una grúa torre -->
+  <section class="sc sc-grua" id="porque" data-scene="grua" style="--len:340vh">
+    <div class="pin">
+      <svg class="jib" aria-hidden="true"></svg>
+      <div class="cable" aria-hidden="true"></div>
+      <div class="load" aria-hidden="true">
+        <svg class="hook" viewBox="0 0 120 150"><rect x="38" y="0" width="44" height="54" rx="6" fill="#B8975A"/><rect x="46" y="10" width="28" height="6" rx="3" fill="#111318" opacity=".35"/><circle cx="60" cy="38" r="9" fill="#111318" opacity=".5"/><path d="M60 54v26c0 22-28 22-28 4" fill="none" stroke="#C9CDD3" stroke-width="9" stroke-linecap="round"/></svg>
+        <svg class="slings" preserveAspectRatio="none" viewBox="0 0 100 100"><path d="M50 0 L3 100 M50 0 L97 100" stroke="#C9CDD3" stroke-width="1.2" vector-effect="non-scaling-stroke" fill="none"/></svg>
+        <svg class="beam" viewBox="0 0 34 70" preserveAspectRatio="none"><path d="M0 0H34V9H22V61H34V70H0V61H12V9H0Z" fill="#B8975A"/><path d="M0 0H34V3H0Z M12 9H14V61H12Z" fill="#fff" opacity=".18"/></svg>
       </div>
-      <a class="btn" href="#contacto">Consultar mi destino</a>
+      <h2 class="word" aria-label="Limit Modular"><span>L</span><span class="slot">I</span><span>MIT</span></h2>
+      <div class="word-sub" aria-hidden="true">MODULAR</div>
+      <div class="g-content">
+        <div class="g-why">
+          <h3 class="g-title">Por qué Limit Modular.</h3>
+          <div class="hl">
+            <div class="card"><div class="num">01</div><h4>Configuración a medida</h4><p>Distribución según su necesidad, no según el catálogo.</p></div>
+            <div class="card"><div class="num">02</div><h4>Atención de principio a fin</h4><p>Una propuesta clara, con alcance y condiciones por escrito.</p></div>
+            <div class="card"><div class="num">03</div><h4>Despacho coordinado</h4><p>Evaluamos su destino en cualquier punto de Chile.</p></div>
+          </div>
+        </div>
+        <div class="g-about">
+          <div class="eyebrow">Somos Limit Modular</div>
+          <h3 class="g-title">Su idea merece un espacio a su altura.</h3>
+          <p>Partimos por entender <strong>qué necesita, dónde lo necesita y cómo lo utilizará.</strong> Con esa información definimos una alternativa acorde con su proyecto y coordinamos sus características con fábrica.</p>
+          <p>Desde una oficina hasta una vivienda o un espacio comercial: una propuesta personalizada, con el alcance y las condiciones por escrito.</p>
+          <a class="more" href="#contacto">Conversemos sobre su proyecto ›</a>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- 3 · PORTAL: detrás del camión se abren las puertas y entramos al contenedor -->
+  <section class="sc sc-portal" id="empresas-info" data-scene="portal" style="--len:460vh">
+    <span class="anchor" id="medida" style="top:84%"></span>
+    <div class="pin">
+      <div class="stage"><canvas class="snap"></canvas></div>
+      <div class="fade" aria-hidden="true"></div>
+      <div class="ov ov-a">
+        <div class="eyebrow">Soluciones corporativas</div>
+        <h2 class="head">Espacios para su equipo.<br><span class="grad">Infraestructura para su operación.</span></h2>
+        <p class="lead">Oficinas para faena, salas de reuniones, baños, camarines y módulos de apoyo <strong>para empresas y contratistas.</strong></p>
+        <div class="ctas"><a class="btn" href="#contacto">Cotizar para mi empresa</a></div>
+      </div>
+      <div class="ov ov-b">
+        <div class="eyebrow">Un proyecto propio</div>
+        <h2 class="head">El mismo sistema.<br>Su propia visión.</h2>
+        <p class="lead">El uso del espacio define los detalles. <strong>Revisamos con usted cada requerimiento</strong> para incorporarlo expresamente en su propuesta.</p>
+        <div class="cfg">
+          <div class="card"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="10" width="44" height="36" rx="3"/><path d="M26 10v18M26 34v12M6 28h14M32 28h18"/></svg><h4>Distribución interior</h4><p>Ambientes, dimensiones y accesos.</p></div>
+          <div class="card"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 16h40M8 24h40M8 32h40M8 40h40"/><rect x="6" y="10" width="44" height="36" rx="3"/></svg><h4>Terminaciones</h4><p>Revestimientos, aislación y aperturas.</p></div>
+          <div class="card"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 6 14 32h14l-4 18 18-28H28z"/></svg><h4>Equipamiento</h4><p>Electricidad, sanitarios y climatización según cotización.</p></div>
+        </div>
+        <div class="chips">
+          <span class="chip">También cotizamos:</span><span class="chip">Baños y camarines</span><span class="chip">Espacios comerciales</span><span class="chip">Salas de reuniones</span><span class="chip">Módulos para faena</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · OBRA: llega el camión, la grúa baja cada módulo y el edificio se arma; al final, selector de niveles -->
+  <section class="sc sc-obra" id="proceso" data-scene="obra" style="--len:1000vh">
+    <span class="anchor" id="empresas" style="top:86%"></span>
+    <div class="pin">
+      <div class="stage"><canvas class="snap"></canvas></div>
+      <div class="ob-build">
+        <div class="ob-head">
+          <div class="eyebrow">Cómo trabajamos</div>
+          <h2>De la primera idea<br>al lugar que necesita.</h2>
+        </div>
+        <div class="dia" aria-live="off"><span>Día</span><b id="diaN">001</b><em id="diaF">Entendemos su proyecto</em></div>
+        <ol class="steps">
+          <li data-day="1"><div class="n">Paso 1</div><h4>Entendemos su proyecto</h4><p>Uso, dimensiones, destino y la fecha en que necesita su espacio.</p></li>
+          <li data-day="4"><div class="n">Paso 2</div><h4>Preparamos su propuesta</h4><p>Configuración, conceptos incluidos, precio y condiciones comerciales.</p></li>
+          <li data-day="8"><div class="n">Paso 3</div><h4>Coordinamos con fábrica</h4><p>Confirmada la propuesta, gestionamos el pedido e informamos su avance.</p></li>
+          <li data-day="10"><div class="n">Paso 4</div><h4>Organizamos la entrega</h4><p>Traslado, descarga y acceso al terreno conforme a lo cotizado.</p></li>
+        </ol>
+        <p class="ob-note">Proyecto de ejemplo. Los plazos son referenciales y se confirman en cada propuesta.</p>
+        <div class="delivery">
+          <div><h4>Traslado desde San Pedro, Melipilla.</h4><p>Coordinamos entregas en Chile, previa evaluación de ubicación, acceso y condiciones de descarga.</p></div>
+          <a class="btn" href="#contacto">Consultar mi destino</a>
+        </div>
+      </div>
+      <div class="ob-sel">
+        <div class="ob-head">
+          <div class="eyebrow">Empresas y particulares</div>
+          <h2>Un sistema.<br>Cada nivel, un uso.</h2>
+          <p class="hint"><span class="h-mouse">Pase el cursor por un nivel y púlselo para abrirlo.</span><span class="h-touch">Toque un nivel para abrirlo.</span></p>
+        </div>
+        <div class="lvl-list" id="lvlList"></div>
+        <aside class="lvl-panel" id="lvlPanel" hidden>
+          <button class="x" type="button" aria-label="Cerrar">×</button>
+          <div class="lp-n" id="lpN">Nivel 03</div>
+          <h3 id="lpT">Oficinas modulares</h3>
+          <p id="lpD"></p>
+          <img id="lpPlan" alt="Planta de ejemplo del nivel">
+          <a class="btn" href="#contacto">Cotizar este espacio</a>
+        </aside>
+        <p class="ob-note">Edificio de ejemplo: combina usos para mostrar el sistema. Plantas referenciales.</p>
+      </div>
+      <div class="tip" id="lvlTip" hidden></div>
+    </div>
+  </section>
+</div>
 
 <!-- FAQ -->
 <section class="block" id="faq" style="background:var(--soft)">
@@ -288,5 +304,6 @@
 <div class="lens" id="lens" aria-hidden="true"></div>
 
 <script src="js/main.js" defer></script>
+<script type="module" src="js/story.js"></script>
 </body>
 </html>
