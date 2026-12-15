@@ -5,7 +5,8 @@ Propuesta de sitio web y activos de marca de **Limit Modular SpA** — construcc
 ## Estructura
 
 ```
-index.html        Sitio (landing de una página): estructura y contenido
+index.html        Sitio: primer diseño (estilo Apple + liquid glass) con 2 secciones: Casas modulares y Empresas y faenas
+escenas.html      Versión anterior con escenas 3D (grúa, camión) — usa css/ y js/
 css/styles.css    Estilos
 js/main.js        Animaciones, luz "liquid glass" y formulario de cotización
 img/              Fotografías de proyectos (.webp)
