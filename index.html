@@ -146,7 +146,10 @@ section.block{padding:120px 22px}
 
 /* ---------- Split (about) ---------- */
 .split{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
-.split img{border-radius:28px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.split img{border-radius:28px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:1100px}
+.duo img{width:100%;height:420px;object-fit:cover;border-radius:18px 18px 0 0}
+@media (max-width:834px){.duo{grid-template-columns:1fr}.duo img{height:260px}.duo img+img{border-radius:0}}
 .body{font-size:19px;color:var(--ink2);line-height:1.5;margin-top:22px}
 .body strong{color:var(--ink);font-weight:600}
 
@@ -358,11 +361,11 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
       <figure><img loading="lazy" src="img/reales/habitacional-bosque.webp" alt="Contenedor habitacional negro en el bosque"></figure>
     </article>
     <article class="tile rv d1">
-      <span class="tag">Expandible</span>
-      <h3>Casa expandible</h3>
-      <p>Llega compacta. Se abre en terreno.</p>
-      <div class="links"><a class="btn" href="#contacto" data-pick="Casa expandible">Cotizar</a></div>
-      <figure><img loading="lazy" src="img/reales/vivienda-expandible.webp" alt="Casa modular expandible gris"></figure>
+      <span class="tag">Plegable</span>
+      <h3>Viviendas plegables</h3>
+      <p>Llegan plegadas. Se abren en terreno.</p>
+      <div class="links"><a class="btn" href="#contacto" data-pick="Vivienda plegable">Cotizar</a></div>
+      <figure><img loading="lazy" src="img/elias/plegable-lateral.webp" alt="Vivienda plegable con revestimiento color madera"></figure>
     </article>
   </div>
   <div class="gal-cap" id="interiores">
@@ -388,12 +391,12 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
     <div class="ctas rv d3"><a class="btn" href="#contacto" data-pick="Módulos para faena">Cotizar para mi empresa</a></div>
   </div>
   <div class="tiles on-dark">
-    <article class="tile dark cx rv"><div class="ribs"></div>
+    <article class="tile full dark cx rv"><div class="ribs"></div>
       <span class="tag">Módulos de oficina</span>
       <h3>Oficinas modulares</h3>
       <p>Llegan listas para trabajar.</p>
       <div class="links"><a class="btn" href="#contacto" data-pick="Oficina modular">Cotizar</a></div>
-      <figure><img loading="lazy" src="img/reales/estar-cocina.webp" alt="Interior de módulo de oficina con kitchenette"></figure>
+      <figure><div class="duo"><img loading="lazy" src="img/elias/oficina-exterior.webp" alt="Módulo de oficina gris con puerta y dos ventanas"><img loading="lazy" src="img/elias/oficina-interior.webp" alt="Interior del módulo de oficina, piso flotante y ventanas"></div></figure>
     </article>
     <article class="tile dark cx rv d1"><div class="ribs"></div>
       <span class="tag">Sanitarios</span>
@@ -409,12 +412,12 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
       <div class="links"><a class="btn" href="#contacto" data-pick="Bodega modular">Cotizar</a></div>
       <figure><img loading="lazy" src="img/reales/bodega-verde-frente.webp" alt="Bodega modular verde"></figure>
     </article>
-    <article class="tile dark cx rv d1"><div class="ribs"></div>
+    <article class="tile full dark cx rv"><div class="ribs"></div>
       <span class="tag">20 y 40 pies</span>
       <h3>Contenedores</h3>
       <p>Para guardar o habilitar.</p>
       <div class="links"><a class="btn" href="#contacto" data-pick="Contenedor marítimo">Cotizar</a></div>
-      <figure><img loading="lazy" src="img/reales/bodega-gris-puerta.webp" alt="Contenedor gris con puerta abierta"></figure>
+      <figure><div class="duo"><img loading="lazy" src="img/reales/bodega-gris.webp" alt="Contenedor gris"><img loading="lazy" src="img/reales/bodega-gris-puerta.webp" alt="Contenedor gris con puerta abierta"></div></figure>
     </article>
   </div>
   <p class="note dk">Fotografías de proyectos reales. Disponibilidad, medidas y plazos se confirman en cada cotización.</p>
@@ -442,7 +445,7 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
       <p class="body rv d2">Desde una casa para su familia hasta una oficina para su faena: una propuesta personalizada, con el alcance y las condiciones por escrito.</p>
       <p class="rv d3" style="margin-top:28px;font-size:19px"><a href="#contacto">Conversemos sobre su proyecto ›</a></p>
     </div>
-    <img class="rv d1" loading="lazy" src="img/reales/habitacional-negro-ventanal.webp" alt="Casa modular negra con ventanal">
+    <img class="rv d1" loading="lazy" src="img/elias/plegable-frente.webp" alt="Vivienda plegable abierta, vista de frente">
   </div>
 </section>
 
@@ -546,7 +549,7 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
             <div class="seg"><label><input type="radio" name="md" value="Compra" checked>Compra</label><label><input type="radio" name="md" value="Arriendo">Arriendo</label><label><input type="radio" name="md" value="Por definir">Por definir</label></div></div>
           <div class="field w"><select id="s" required>
             <option value="">¿Qué solución necesita?</option>
-            <optgroup label="Casas modulares"><option>Casa modular</option><option>Contenedor habitacional</option><option>Casa expandible</option></optgroup>
+            <optgroup label="Casas modulares"><option>Casa modular</option><option>Contenedor habitacional</option><option>Vivienda plegable</option></optgroup>
             <optgroup label="Empresas y faenas"><option>Oficina modular</option><option>Baños y camarines</option><option>Bodega modular</option><option>Contenedor marítimo</option><option>Módulos para faena</option></optgroup>
             <option>Otro proyecto modular</option>
           </select></div>
