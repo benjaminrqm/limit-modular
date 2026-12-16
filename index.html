@@ -384,7 +384,7 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
   <div class="intro dark cx"><div class="ribs"></div>
     <div class="eyebrow rv">Para empresas, contratistas y faenas</div>
     <h2 class="head rv d1">Módulos y contenedores.<br><span class="grad">Infraestructura para su operación.</span></h2>
-    <p class="lead rv d2">Oficinas, baños, camarines, bodegas y contenedores marítimos <strong>en venta o arriendo, donde esté su obra.</strong></p>
+    <p class="lead rv d2">Oficinas, baños, camarines, bodegas, contenedores y campamentos <strong>en venta o arriendo, donde esté su obra.</strong></p>
     <div class="ctas rv d3"><a class="btn" href="#contacto" data-pick="Módulos para faena">Cotizar para mi empresa</a></div>
   </div>
   <div class="tiles on-dark">
@@ -416,8 +416,15 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
       <div class="links"><a class="btn" href="#contacto" data-pick="Contenedor marítimo">Cotizar</a></div>
       <figure><div class="duo"><img loading="lazy" src="img/reales/bodega-gris.webp" alt="Contenedor gris"><img loading="lazy" src="img/reales/bodega-gris-puerta.webp" alt="Contenedor gris con puerta abierta"></div></figure>
     </article>
+    <article class="tile full dark cx rv"><div class="ribs"></div>
+      <span class="tag">Campamentos para faenas</span>
+      <h3>También preparamos su faena.</h3>
+      <p>Campamentos cómodos y equipados para su equipo.</p>
+      <div class="links"><a class="btn" href="#contacto" data-pick="Campamento para faena">Cotizar campamento</a></div>
+      <figure><div class="duo"><img loading="lazy" src="img/elias/faena-campamento.webp" alt="Campamento modular de dos pisos con escaleras en faena"><img loading="lazy" src="img/elias/faena-vista-aerea.webp" alt="Vista aérea de campamento modular en faena"></div></figure>
+    </article>
   </div>
-  <p class="note dk">Fotografías de proyectos reales. Disponibilidad, medidas y plazos se confirman en cada cotización.</p>
+  <p class="note dk">Imágenes de referencia. Disponibilidad, medidas y plazos se confirman en cada cotización.</p>
 </section>
 
 <!-- HIGHLIGHTS -->
@@ -442,7 +449,7 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
       <p class="body rv d2">Desde una casa para su familia hasta una oficina para su faena: una propuesta personalizada, con el alcance y las condiciones por escrito.</p>
       <p class="rv d3" style="margin-top:28px;font-size:19px"><a href="#contacto">Conversemos sobre su proyecto ›</a></p>
     </div>
-    <img class="rv d1" loading="lazy" src="img/elias/plegable-frente.webp" alt="Vivienda plegable abierta, vista de frente">
+    <div class="rv d1"><img data-line="hogar" loading="lazy" src="img/elias/plegable-frente.webp" alt="Vivienda plegable abierta, vista de frente"><img data-line="empresa" hidden loading="lazy" src="img/elias/faena-campamento.webp" alt="Campamento modular de dos pisos en faena"></div>
   </div>
 </section>
 
@@ -547,7 +554,7 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
           <div class="field w"><select id="s" required>
             <option value="">¿Qué solución necesita?</option>
             <optgroup label="Casas modulares"><option>Casa modular</option><option>Contenedor habitacional</option><option>Vivienda plegable</option></optgroup>
-            <optgroup label="Empresas y faenas"><option>Oficina modular</option><option>Baños y camarines</option><option>Bodega modular</option><option>Contenedor marítimo</option><option>Módulos para faena</option></optgroup>
+            <optgroup label="Empresas y faenas"><option>Oficina modular</option><option>Baños y camarines</option><option>Bodega modular</option><option>Contenedor marítimo</option><option>Módulos para faena</option><option>Campamento para faena</option></optgroup>
             <option>Otro proyecto modular</option>
           </select></div>
           <div class="field"><input id="c" placeholder=" " required><label for="c">Comuna o destino</label></div>
@@ -617,7 +624,7 @@ const Line=(()=>{
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{
   const v=a.dataset.pick, s=document.getElementById('s');
   [...s.options].forEach(o=>{if(o.text===v) s.value=o.value||o.text});
-  const empresa=!/Casa|habitacional/.test(v);
+  const empresa=!/Casa|habitacional|Vivienda/.test(v);
   document.querySelector(`input[name="tp"][value="${empresa?'Empresa o faena':'Casa para mi familia'}"]`).checked=true;
 }));
 
