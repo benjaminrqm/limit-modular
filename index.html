@@ -25,7 +25,6 @@ a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
 img{display:block;max-width:100%}
 [hidden]{display:none!important}
-.choose .t em{text-shadow:0 1px 8px rgba(0,0,0,.6)}
 
 /* ---------- Global nav ---------- */
 .gnav{position:sticky;top:0;z-index:50;height:44px;background:rgba(22,22,23,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
@@ -67,17 +66,32 @@ img{display:block;max-width:100%}
 .hero-img::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,#000 0%,transparent 22%,transparent 78%,#000 100%)}
 .caption{font-size:12px;color:#86868b;padding:14px 0 40px}
 
-/* ---------- Line chooser (2 líneas) ---------- */
-.choose{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.choose a{position:relative;display:block;overflow:hidden;border-radius:0;min-height:420px;color:#fff;text-decoration:none}
+/* ---------- Selector Hogar / Empresa ---------- */
+.pick{background:#fff;padding:64px 12px 12px;text-align:center}
+.pick h2{font-size:clamp(28px,3.4vw,44px);font-weight:700;line-height:1.1}
+.pick .sub2{font-size:19px;color:var(--ink2);margin-top:8px}
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}
+.choose button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;overflow:hidden;border-radius:28px;min-height:340px;color:#fff;text-align:center;outline:0;transition:opacity .4s,filter .4s,box-shadow .3s}
 .choose img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-.choose a:hover img{transform:scale(1.04)}
-.choose a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,.35) 50%,rgba(0,0,0,.15))}
-.choose .t{position:relative;z-index:1;padding:44px 36px;text-align:center}
+.choose button:hover img{transform:scale(1.04)}
+.choose button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,.35) 50%,rgba(0,0,0,.15))}
+.choose button[aria-selected="false"]{opacity:.55;filter:grayscale(.6)}
+.choose button[aria-selected="false"]:hover{opacity:.85;filter:none}
+.choose button[aria-selected="true"]{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--cta)}
+.choose button:focus-visible{box-shadow:0 0 0 4px #fff,0 0 0 7px #ff9f0a}
+.choose .t{position:relative;z-index:1;padding:40px 32px}
 .choose .t span{font-size:14px;font-weight:600;color:#ffb340}
-.choose .t h3{font-size:clamp(30px,3.4vw,44px);font-weight:700;line-height:1.08;margin-top:6px}
+.choose .t h3{font-size:clamp(34px,4vw,52px);font-weight:700;line-height:1.05;margin-top:6px}
 .choose .t p{font-size:19px;color:#e8e8ed;margin-top:8px}
-.choose .t em{display:inline-block;margin-top:16px;font-style:normal;color:#2997ff;font-size:17px}
+.choose .t em{display:inline-block;margin-top:18px;font-style:normal;font-size:15px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);border-radius:980px;padding:8px 18px}
+.choose button[aria-selected="true"] .t em{background:var(--cta);border-color:var(--cta)}
+/* mini selector en la barra */
+.seg2{display:inline-flex;background:rgba(0,0,0,.06);border-radius:980px;padding:2px}
+.seg2 button{all:unset;cursor:pointer;font-size:12px;padding:4px 12px;border-radius:980px;color:var(--ink)}
+.seg2 button[aria-selected="true"]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15);font-weight:600}
+[data-line][hidden]{display:none!important}
+.line-in{animation:lineIn .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes lineIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
 /* ---------- Section intro ---------- */
 .intro{text-align:center;padding:110px 22px 48px}
@@ -241,11 +255,18 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
 
 @media (max-width:834px){
-  .tiles,.choose{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr}
+  .choose{grid-template-columns:1fr 1fr;gap:10px}
+  .choose button{min-height:220px;border-radius:20px}
+  .choose .t{padding:22px 12px}
+  .choose .t p{display:none}
+  .pick{padding:44px 12px 12px}
   .tile.full{grid-column:auto}
   .hl,.cfg,.cgrid,.split{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr;gap:24px}
   .lnav nav a:not(.pill){display:none}
+  .lnav h2{display:none}
+  .lnav nav{width:100%;justify-content:space-between}
   .gnav .hide-m{display:none}
   .fgrid,.sendrow{grid-template-columns:1fr}
   .gal{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px 160px}
@@ -262,8 +283,8 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
 <nav class="gnav" aria-label="Global">
   <ul>
     <li><a class="logo" href="#top"><img src="img/brand/isotipo.svg" alt="">LIMIT <b>MODULAR</b></a></li>
-    <li class="hide-m"><a href="#casas">Casas modulares</a></li>
-    <li class="hide-m"><a href="#empresas">Empresas y faenas</a></li>
+    <li class="hide-m"><a href="#hogar">Hogar</a></li>
+    <li class="hide-m"><a href="#empresa">Empresa</a></li>
     <li class="hide-m"><a href="#medida">A su medida</a></li>
     <li class="hide-m"><a href="#proceso">Cómo trabajamos</a></li>
     <li class="hide-m"><a href="#faq">Preguntas</a></li>
@@ -275,9 +296,7 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
   <div class="in">
     <h2>Soluciones modulares</h2>
     <nav>
-      <a href="#casas">Casas</a>
-      <a href="#empresas">Empresas y faenas</a>
-      <a href="#proceso">Proceso</a>
+      <span class="seg2" role="tablist" aria-label="Elegir línea"><button role="tab" data-go="hogar">Hogar</button><button role="tab" data-go="empresa">Empresa</button></span>
       <a class="pill" href="#contacto">Cotizar</a>
     </nav>
   </div>
@@ -291,8 +310,8 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
   <h1 class="rv d1">Su espacio.<br>A su medida.</h1>
   <p class="sub rv d2">Casas modulares para usted y su familia. Módulos y contenedores para su empresa o faena.</p>
   <div class="ctas rv d3">
-    <a class="btn" href="#casas">Ver casas modulares</a>
-    <a class="btn ghost" href="#empresas">Soluciones para empresas</a>
+    <a class="btn" href="#hogar">Para mi hogar</a>
+    <a class="btn ghost" href="#empresa">Para mi empresa</a>
   </div>
   <div class="hero-img" id="heroImg">
     <img src="img/reales/habitacional-atardecer.webp" alt="Casa modular negra iluminada al atardecer">
@@ -300,20 +319,24 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
   <div class="caption">Casa modular entregada por Limit Modular</div>
 </header>
 
-<!-- DOS LÍNEAS -->
-<div class="choose">
-  <a href="#casas" class="rv">
-    <img loading="lazy" src="img/reales/vivienda-cafe.webp" alt="Casa modular color café">
-    <div class="t"><span>Para personas</span><h3>Casas modulares</h3><p>Su casa, con la distribución que imagina.</p><em>Ver casas ›</em></div>
-  </a>
-  <a href="#empresas" class="rv d1">
-    <img loading="lazy" src="img/reales/bodega-verde.webp" alt="Módulo de bodega verde en faena">
-    <div class="t"><span>Para empresas y faenas</span><h3>Módulos y contenedores</h3><p>Oficinas, baños, bodegas y contenedores.</p><em>Ver soluciones ›</em></div>
-  </a>
+<!-- SELECTOR HOGAR / EMPRESA -->
+<div class="pick" id="elegir">
+  <h2 class="rv">¿Para quién es su espacio?</h2>
+  <p class="sub2 rv d1">Elija una opción y le mostramos solo lo que necesita.</p>
+  <div class="choose" role="tablist" aria-label="Elegir línea">
+    <button role="tab" data-go="hogar" aria-selected="true" aria-controls="casas">
+      <img src="img/reales/vivienda-cafe.webp" alt="">
+      <div class="t"><span>Para personas y familias</span><h3>Hogar</h3><p>Casas modulares y contenedores habitacionales.</p><em>Ver casas</em></div>
+    </button>
+    <button role="tab" data-go="empresa" aria-selected="false" aria-controls="empresas">
+      <img src="img/reales/bodega-verde.webp" alt="">
+      <div class="t"><span>Para empresas y faenas</span><h3>Empresa</h3><p>Oficinas, baños, bodegas y contenedores.</p><em>Ver soluciones</em></div>
+    </button>
+  </div>
 </div>
 
 <!-- =============== SECCIÓN 1: CASAS MODULARES =============== -->
-<section id="casas">
+<section id="casas" data-line="hogar" role="tabpanel">
   <div class="intro">
     <div class="eyebrow rv" style="color:#bf4800">Para personas y familias</div>
     <h2 class="head rv d1">Casas modulares.<br>Listas para vivir.</h2>
@@ -357,7 +380,7 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
 </section>
 
 <!-- =============== SECCIÓN 2: EMPRESAS Y FAENAS =============== -->
-<section id="empresas">
+<section id="empresas" data-line="empresa" role="tabpanel" hidden>
   <div class="intro dark cx"><div class="ribs"></div>
     <div class="eyebrow rv">Para empresas, contratistas y faenas</div>
     <h2 class="head rv d1">Módulos y contenedores.<br><span class="grad">Infraestructura para su operación.</span></h2>
@@ -445,10 +468,13 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
     </div>
     <div class="chips rv">
       <span class="chip">También cotizamos:</span>
+      <span class="chip" data-line="hogar">Quinchos y piezas extra</span>
+      <span class="chip" data-line="hogar">Oficina en casa</span>
+      <span class="chip" data-line="hogar">Cabañas</span>
+      <span class="chip" data-line="empresa" hidden>Salas de reuniones</span>
+      <span class="chip" data-line="empresa" hidden>Comedores para faena</span>
+      <span class="chip" data-line="empresa" hidden>Casetas de guardia</span>
       <span class="chip">Espacios comerciales</span>
-      <span class="chip">Salas de reuniones</span>
-      <span class="chip">Comedores para faena</span>
-      <span class="chip">Casetas de guardia</span>
     </div>
   </div>
 </section>
@@ -479,8 +505,8 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
   <div class="wrap">
     <h2 class="head rv">Información para decidir.</h2>
     <div class="faq rv d1">
-      <details><summary>¿Puedo personalizar la distribución de mi casa?</summary><p>Sí. Revisamos las dimensiones, la separación de ambientes, las puertas, las ventanas y el equipamiento que necesita. La configuración se confirma según la factibilidad de fabricación y queda detallada en la cotización.</p></details>
-      <details><summary>¿Arriendan módulos para empresas y faenas?</summary><p>Sí. Oficinas, baños, camarines, bodegas y contenedores pueden cotizarse en venta o arriendo, según disponibilidad, plazo y destino.</p></details>
+      <details data-line="hogar"><summary>¿Puedo personalizar la distribución de mi casa?</summary><p>Sí. Revisamos las dimensiones, la separación de ambientes, las puertas, las ventanas y el equipamiento que necesita. La configuración se confirma según la factibilidad de fabricación y queda detallada en la cotización.</p></details>
+      <details data-line="empresa" hidden><summary>¿Arriendan módulos para empresas y faenas?</summary><p>Sí. Oficinas, baños, camarines, bodegas y contenedores pueden cotizarse en venta o arriendo, según disponibilidad, plazo y destino.</p></details>
       <details><summary>¿Cómo se define el precio?</summary><p>Cotizamos según el modelo, las medidas, las terminaciones, el equipamiento y el destino. La propuesta detalla el IVA, el transporte, la descarga y los adicionales que correspondan.</p></details>
       <details><summary>¿El traslado y la descarga están incluidos?</summary><p>Se incluyen cuando están expresamente indicados en la cotización. Evaluamos el destino y el acceso al terreno; si se requiere camión grúa, coordinamos las condiciones para la descarga.</p></details>
       <details><summary>¿Qué debo tener preparado en el terreno?</summary><p>Conviene contar con fotografías del acceso y definir la base de apoyo y las conexiones a servicios. Las obras en terreno se coordinan previamente y solo se incluyen si están expresamente cotizadas.</p></details>
@@ -561,6 +587,31 @@ footer .disc{border-top:0;padding:0 0 16px;display:block;line-height:1.5}
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv,#heroImg').forEach(el=>io.observe(el));
+
+
+/* Selector Hogar / Empresa: muestra solo la información de la línea elegida */
+const Line=(()=>{
+  const tabs=[...document.querySelectorAll('[data-go]')];
+  function set(line,{scroll=false,push=true}={}){
+    tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.go===line)));
+    document.querySelectorAll('[data-line]').forEach(el=>{
+      const show=el.dataset.line===line; el.hidden=!show;
+      if(show&&el.tagName==='SECTION'){el.classList.remove('line-in');void el.offsetWidth;el.classList.add('line-in');
+        el.querySelectorAll('.rv,img').forEach(x=>{x.classList.add('in');if(x.loading==='lazy')x.loading='eager'})}
+    });
+    const r=document.querySelector(`input[name="tp"][value="${line==='empresa'?'Empresa o faena':'Casa para mi familia'}"]`); if(r) r.checked=true;
+    if(push) history.replaceState(null,'','#'+line);
+    if(scroll) document.getElementById(line==='empresa'?'empresas':'casas').scrollIntoView({behavior:'smooth'});
+  }
+  tabs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.go,{scroll:true})));
+  const fromHash=()=>{const h=location.hash.slice(1);
+    if(h==='hogar'||h==='casas'||h==='interiores'){set('hogar',{scroll:true,push:h!=='interiores'});return true}
+    if(h==='empresa'||h==='empresas'){set('empresa',{scroll:true});return true}};
+  document.querySelectorAll('a[href="#hogar"],a[href="#empresa"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();set(a.getAttribute('href').slice(1),{scroll:true})}));
+  addEventListener('hashchange',fromHash);
+  if(!fromHash()) set('hogar',{push:false});
+  return {set};
+})();
 
 /* Botones "Cotizar" de cada producto: preseleccionan la solución en el formulario */
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{
